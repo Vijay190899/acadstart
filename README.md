@@ -2,802 +2,717 @@
 
 # AcadStart
 
-**One platform for the whole school day: for management, teachers, parents and students.**
+### Every child accounted for. Every parent answered in Tamil.
 
-*Know where your child is at every handover · talk to the school by voice in your own language · switch from paper in a day.*
+A **safety-and-communication layer for Tamil Nadu schools** that works **alongside any school ERP, or as the first system** for schools that have none. It is built to a government-grade bar for child data, accessibility and compliance.
 
-![Status](https://img.shields.io/badge/status-prototype%20%2F%20design-orange)
+![Status](https://img.shields.io/badge/status-design%20%E2%80%A2%20red--teamed-orange)
 ![Region](https://img.shields.io/badge/launch-Tamil%20Nadu-blue)
 ![Languages](https://img.shields.io/badge/languages-Tamil%20%7C%20English-green)
-![Mobile](https://img.shields.io/badge/mobile-Flutter-02569B)
-![Backend](https://img.shields.io/badge/backend-FastAPI%20%2B%20PostgreSQL-009688)
+![Parent fees](https://img.shields.io/badge/parent%20fees-none-brightgreen)
+![Ads](https://img.shields.io/badge/ads-never-brightgreen)
 
 </div>
 
-> **Status:** 🧪 Prototype / design phase. This README is the product and technical blueprint for the prototype. Code lands module by module, following the [game plan](#9-game-plan).
+> **Status:** 📐 Design phase. The blueprint was independently red-teamed in November 2026 from seven perspectives: government, production benchmark, legal and child rights, engineering at scale, demand evidence, stakeholders on the ground, and strategy. The plan was rewritten accordingly. **Nothing is being built yet.** See [docs/RED_TEAM_REVIEW.md](docs/RED_TEAM_REVIEW.md).
 > **Working name:** "AcadStart" is a placeholder.
 
 ---
 
 ## Table of contents
-1. [Why this exists](#1-why-this-exists)
-2. [What makes AcadStart different](#2-what-makes-acadstart-different)
-3. [Who it's for](#3-who-its-for)
-4. [Feature map](#4-feature-map)
-5. [Prototype feature set](#5-prototype-feature-set)
-6. [System architecture](#6-system-architecture)
-7. [How each feature works and performs](#7-how-each-feature-works-and-performs)
-8. [Privacy, security & compliance by design](#8-privacy-security--compliance-by-design)
-9. [Game plan](#9-game-plan)
-10. [Scale-up features (open-ended)](#10-scale-up-features-open-ended)
-11. [Tech stack](#11-tech-stack)
-12. [Planned repository layout](#12-planned-repository-layout)
-13. [Non-functional targets](#13-non-functional-targets)
-14. [Glossary](#14-glossary)
-15. [Contributing & license](#15-contributing--license)
+1. [The problem](#1-the-problem)
+2. [What AcadStart is, and isn't](#2-what-acadstart-is-and-isnt)
+3. [Offer](#3-offer)
+4. [Who it's for](#4-who-its-for)
+5. [Feature map](#5-feature-map)
+6. [Pilot scope and what comes later](#6-pilot-scope-and-what-comes-later)
+7. [System architecture](#7-system-architecture)
+8. [Data model](#8-data-model)
+9. [How each feature works](#9-how-each-feature-works)
+10. [Trust, safety & compliance](#10-trust-safety--compliance)
+11. [Production-grade bar](#11-production-grade-bar)
+12. [Roadmap](#12-roadmap)
+13. [Scale-up features (open-ended)](#13-scale-up-features-open-ended)
+14. [Tech stack](#14-tech-stack)
+15. [Non-functional targets](#15-non-functional-targets)
+16. [Planned repository layout](#16-planned-repository-layout)
+17. [Glossary](#17-glossary)
+18. [Documents, contributing & license](#18-documents-contributing--license)
 
 ---
 
-## 1. Why this exists
-Most private schools in India still run on paper registers, the paper school diary, Excel sheets and dozens of one-way WhatsApp groups. Parents chase fee receipts and wonder where the bus is. At dismissal, children are often handed over on verbal trust. Teachers re-enter the same data into several school and government systems. Management has no single view of the school.
+## 1. The problem
+Private schools in Tamil Nadu run on a mix of an ERP (or none), paper registers, the paper diary and many one-way WhatsApp groups. Three pains show up consistently:
 
-AcadStart aims to be **the one app a school actually needs**:
-- **Wedge first:** fees, attendance, homework, the school diary and parent communication, the things a school uses every single day.
-- **Signature features nobody else combines:** a door-to-door **Custody Chain**, a **voice-first Tamil assistant** with two-way translated messaging, and **Snap-to-Digitise** onboarding.
-- **Compliance built in:** approved-fee-only billing, public fee disclosure, EMIS/UDISE+-friendly exports, and child-data protection under India's DPDP Act.
-
-## 2. What makes AcadStart different
-
-| | Typical school app in India | **AcadStart** |
+| Pain | Evidence | Who feels it |
 |---|---|---|
-| **Child safety** | Bus GPS dot on a map (if any) | 🛡️ **Custody Chain**: every handover verified and logged, *home → bus → gate → class → gate/bus → home*, with alerts only when something's wrong |
-| **Dismissal** | Verbal trust at the gate | 🔑 **Safe Handover**: pre-approved adults with photo + rotating QR, one-time pickup passes, instant parent confirmation |
-| **Parent communication** | English text broadcasts in WhatsApp groups | 🗣️ **Voice-first, two-way translated**: parents ask and reply by Tamil voice note, teachers read and write in English |
-| **Getting started** | Weeks of manual data entry | 📸 **Snap-to-Digitise**: photograph paper registers and marks sheets, confirm, done |
-| **School diary & slips** | Paper diary, signed slips lost in bags | ✍️ **Digital diary and permission slips** with one-tap sign-off and a live "who hasn't signed" board |
-| **Records** | Locked in the vendor's system | 📜 **Parent-held, signed, QR-verifiable records**, shared only with consent, with full data export |
+| **Fee transparency** | State orders in 2026 require private schools to publicly display approved fees; parents' groups actively campaign on fees | Owners, parents |
+| **Typing the same data twice** | Teachers have protested the data-entry burden of state systems; private schools also upload data to EMIS | Teachers, office staff |
+| **Parent communication** | Many parents read Tamil slowly and prefer voice notes; school messages are mostly English broadcasts | Parents, teachers |
+| **Dismissal and handover** (hypothesis, to be tested) | Children are often released on verbal trust at crowded gates | Owners, parents, gate staff |
 
-Inspiration from abroad, adapted for India: dismissal management (PikMyKid, US), government parent consent apps (Parents Gateway, Singapore), translated family messaging (TalkingPoints, US), and verifiable credentials (Europass, EU). The **Custody Chain** combination (transport + gate + attendance in a single handover timeline) is AcadStart's own.
-
-## 3. Who it's for
-| Role | What they get |
+## 2. What AcadStart is, and isn't
+| AcadStart **is** | AcadStart **is not** |
 |---|---|
-| 🏫 **Management / Admin** | Live dashboard: attendance, fee collection, buses on the road, custody exceptions, unsigned slips, parent tickets. Configures classes, fee structures, routes, staff and gates. |
-| 👩‍🏫 **Teacher** | Class and timetable overview, one-tap offline attendance, Snap-to-Digitise for paper registers, homework, diary notes, translated two-way messages with parents. |
-| 👨‍👩‍👧 **Parent / Guardian** | The child's day as one timeline (custody, attendance, homework, diary), fee dues and online payment, live bus and ETA, permission slips, authorised pickups, records wallet. Tamil or English, text or voice. |
-| 🎒 **Student** | Timetable, assignments and due dates, announcements, certificates. |
-| 🚌 **Driver / Bus attendant** | Trip start/stop, boarding and drop confirmation per child (feeds the Custody Chain), route view, GPS fallback when the bus has no device. |
-| 🛂 **Gate staff** | Gate mode: scan arrivals, verify pickups against approved adults with photo, log every handover. |
+| A layer that **works with the school's existing ERP**, or a starter system for schools with none | "The one app a school needs". It doesn't try to out-feature full ERPs on day one |
+| **School-paid**, with **no charges to parents**, ever | A platform that adds app fees, convenience fees or tie-ups to parents' bills |
+| A **school-day handover record** that helps staff release children to the right adult | A "where is your child" tracker, or a guarantee of safety |
+| **Tamil-first**, voice-friendly communication with human escalation | An AI that gives advice to parents or decides anything on its own |
+| **Feeding EMIS** (exports in state formats) so staff type once | A rival to state systems (EMIS, TNSED, APPA). Official TCs stay with EMIS |
+| Built to comply with, and help publish, **open, vendor-neutral standards** | Seeking government "endorsement" for a single vendor |
 
-All roles live in **one mobile app with role-based views**, plus a **web admin panel** for school offices.
+## 3. Offer
+| Tier | What's included | Indicative price* |
+|---|---|---|
+| 🆓 **Snap & Sync** | Assisted digitisation of paper registers (operator-run), EMIS-ready exports, **auto-generated public fee-disclosure page** | Free |
+| 🛡️ **Safe Day** (core) | Safe Handover at the gate, arrival/absence alerts, digital diary and permission slips, Tamil ⇄ English translated messaging (incl. voice-note transcription), parent app | ₹80–120 per student per year, annual |
+| 🗣️ **Voice Plus** | Tamil/English voice assistant for parents with a fair-use quota | +₹30–50 per student per year |
+| 🧾 **Starter ERP** (schools with no ERP) | Approved-fee billing, counter cash/cheque + UPI, receipts, Tally/CSV export; basic marks and term report card | Included with Safe Day for no-ERP schools |
+| 🚌 **Bus Safety** (from term 2, 2027) | Boarding/drop taps by bus attendants, exception alerts, integration with tracking-device vendors where available | Per bus per month |
+| 🏢 **Chains** | Multi-campus dashboard, SSO, SLA, data-processing agreement, audit reports | Per campus |
 
-## 4. Feature map
+<sub>*Indicative, to be validated with pilot schools. Published openly because transparent pricing is part of the trust model. Parents are never charged.</sub>
+
+## 4. Who it's for
+**Primary segment:** CBSE and Matriculation (State Board) private schools with 400–2,000 students, starting in one cluster (Coimbatore and Tiruppur), plus one multi-campus chain as a design partner.
+
+| Role | What they get | Designed for |
+|---|---|---|
+| 🏫 **Owner / Principal** | Fee-disclosure page, handover exceptions, slip status, parent query load, EMIS-ready data | Desktop + phone, weekly view |
+| 👩‍🏫 **Teacher** | Attendance that also feeds EMIS exports, diary notes, translated two-way messages | 2 GB Android, intermittent network, < 1 hour training |
+| 🧾 **Office / Accounts** | Starter ERP fees with counter cash/cheque, receipts, Tally/CSV export | Desktop, existing accounting habits |
+| 👨‍👩‍👧 **Parent / Guardian** | Day summary, slips, messages in Tamil or English, text or voice, pickup list management | Shared phones, low literacy, **SMS/IVR fallback** for feature phones |
+| 🛂 **Gate staff** | Fast release lanes, sibling batch release, offline verification | Crowds, rain, no network, 30-minute training |
+| 🚌 **Bus attendant** (term 2+) | One-tap boarded/dropped per child | Cheap phone, two shifts |
+
+## 5. Feature map
 ```mermaid
 mindmap
   root((AcadStart))
-    Signature
-      Custody Chain
+    Snap and Sync · free
+      Assisted digitisation
+      EMIS-ready exports
+      Public fee-disclosure page
+    Safe Day · core
       Safe Handover at the gate
-      Voice-first Tamil assistant
-      Two-way translated messaging
-      Snap-to-Digitise
-    Daily core
-      Offline attendance
-      Homework and assignments
-      Digital diary
-      Permission slips
-      Circulars and calendar
-      Timetable and cafeteria menu
-    Money
-      Approved-heads fee billing
-      UPI and card payments
-      Digital receipts
-      Public fee disclosure
-    Transport
-      Live bus map and ETA
-      AIS-140 device integration
-      Driver app fallback
-      Route simulator
-    Records
-      Unique IDs
-      Signed QR certificates
-      Parent-approved sharing
+      Arrival and absence alerts
+      Digital diary and slips
+      Translated messaging
+      School-day handover record
+    Add-ons
+      Voice Plus assistant
+      Starter ERP for no-ERP schools
+      Bus Safety · term 2
+      Chains
+    Trust by design
+      No parent fees
+      Court-order and safety flags
+      India-region processing
+      Audits before real data
 ```
 
-## 5. Prototype feature set
-The prototype is deliberately focused: enough to run a real school day end to end, plus the three signature features.
+## 6. Pilot scope and what comes later
+The pilot targets **3–5 schools for the June 2027 academic year**, and only if pilot agreements are signed by mid-February 2027. Everything below is designed to be small enough to run **perfectly**.
 
-| # | Module | Prototype scope | Roles |
-|---|---|---|---|
-| M0 | **Clickable demo** | No-backend interactive walkthrough of every role, leading with the Custody Chain and voice assistant | — |
-| M1 | **Foundation + Snap-to-Digitise** ⭐ | Multi-school tenancy, phone-OTP login, roles, setup wizard, unique IDs, Excel/CSV import, and **photo-to-data import of paper registers and marks sheets** | Admin, Teacher |
-| M2 | **Daily core + Digital diary** | Offline-first attendance and absence alerts, homework, circulars, events calendar, timetable, cafeteria menu, **digital diary notes and permission slips with one-tap sign-off** | Teacher, Parent, Student, Admin |
-| M3 | **Fees** | Fee structures locked to **approved fee heads**, invoices, instalments and concessions, UPI/card payments (gateway test mode), receipts, reminders, **public fee-disclosure page** | Admin, Parent |
-| M4 | **Transport + Safe Handover + Custody Chain** ⭐ | Routes and stops, live bus map and ETA, AIS-140 device ingest + driver-app fallback + route simulator, boarding/drop confirmation, **gate mode with authorised-pickup verification**, and the **child's custody timeline with exception alerts** | Parent, Driver, Gate staff, Admin |
-| M5 | **Voice-first assistant + translated messaging** ⭐ | WhatsApp + push; AI assistant answering in **Tamil or English, by text or voice note**; **two-way translated teacher ↔ parent messaging** with the original always available | Parent, Teacher, Admin |
-| M6 | **Identity & records** | Unique IDs with optional national/state ID links, **digitally signed QR-verifiable certificates** (events, achievements, supporting transfer records), parent-approved sharing | Parent, Admin, Teacher |
+| Capability | Pilot (Jun 2027) | Term 2 (Oct 2027) | Later | Removed / not planned |
+|---|:---:|:---:|:---:|:---:|
+| Snap & Sync: assisted digitisation, EMIS exports, fee-disclosure page | ✅ | | | |
+| Safe Handover at the gate (online + offline, sibling release) | ✅ | | | |
+| Arrival/absence alerts (confirmed attendance only) | ✅ | | | |
+| Digital diary and permission slips | ✅ | | | |
+| Translated teacher ⇄ parent messaging + voice-note transcription | ✅ | | | |
+| Parent assistant: 4 read-only questions, templated answers | ✅ (beta) | Voice Plus | | |
+| Starter ERP fees (no-ERP schools only) | ✅ | | | |
+| Marks + term report card (Starter ERP) | | ✅ | | |
+| Bus Safety: attendant taps, then device-vendor feeds | | ✅ field trial | ✅ | |
+| Chain/enterprise features | | | ✅ | |
+| Verifiable certificates (events, achievements) | | | ✅ (post-2027, with department input) | |
+| Platform-issued transfer records | | | | ❌ Official TCs stay with EMIS |
+| APAAR integration | | | | ❌ Restricted by Supreme Court order (Jul 2026); never fetched or shared |
+| Aadhaar, facial recognition, ads, data sales | | | | ❌ Never |
+| Parent-paid add-ons, marketplace in pilot | | | | ❌ |
 
-⭐ = signature feature
+## 7. System architecture
 
-**Out of scope for the prototype** (see [Scale-up](#10-scale-up-features-open-ended)): exams and report cards, fee AutoPay, supplies marketplace, admissions CRM, HR/payroll, library/inventory/hostel, and government integrations beyond file export.
-
-## 6. System architecture
-
-### 6.1 High-level view
+### 7.1 Layered view
 ```mermaid
 flowchart TB
   subgraph CL["Clients"]
     direction TB
-    MA(["📱 Mobile app<br/>Parent · Teacher · Student<br/>Driver · Gate staff"])
-    WA(["🖥️ Web admin<br/>School office · Management"])
-    PUB(["🌐 Public pages<br/>Fee disclosure · Verify certificate"])
-    WAPP(["💬 WhatsApp<br/>text + voice notes"])
+    MA(["📱 Mobile app<br/>Parent · Teacher · Gate · Attendant"])
+    WA(["🖥️ Web admin<br/>Owner · Office · Principal"])
+    PUB(["🌐 Public pages<br/>Fee disclosure"])
+    LITE(["☎️ SMS · IVR<br/>feature phones"])
   end
 
   subgraph ED["Edge"]
     direction TB
-    GW["🔐 API gateway<br/>Auth · Rate limits · Tenant routing"]
-    WS["⚡ Realtime gateway<br/>WebSocket fan-out"]
-    ING["📡 Telematics ingest<br/>MQTT · TCP · HTTP"]
-    WH["🔔 Webhook receiver<br/>WhatsApp · Payments"]
+    GW["🔐 API gateway<br/>MFA · device-bound sessions · tenant routing"]
+    RT["⚡ Realtime gateway<br/>WebSocket + cached poll"]
+    WH["🔔 Webhooks<br/>WhatsApp · payments"]
+    ING["📡 Event ingest<br/>taps · device feeds"]
   end
 
-  subgraph CORE["Core services · modular monolith"]
+  subgraph CORE["Core · modular monolith per cell"]
     direction TB
-    ID["🪪 Identity + Tenancy"]
-    ACA["📚 Academics<br/>attendance · homework · timetable"]
-    COM["📣 Communication<br/>diary · slips · notifications"]
-    FEE["💳 Fees + Payments"]
-    TRN["🚌 Transport<br/>routes · trips · ETA"]
-    CUS["🛡️ Custody Chain<br/>handovers · exceptions"]
-    REC["📜 Records + Credentials"]
+    ID["🪪 Identity + guardians<br/>legal status · restrictions"]
+    ACA["📚 Attendance + diary"]
+    HND["🛡️ Safe Handover<br/>passes · releases · exceptions"]
+    FEE["🧾 Fees + disclosure"]
+    SYNC["🔄 Snap and Sync<br/>imports · EMIS exports"]
   end
 
-  subgraph AIL["AI layer"]
+  subgraph SVC["Split services"]
     direction TB
-    AST["🤖 Assistant<br/>tool-calling · guardrails"]
-    SPE["🗣️ Speech + Translation<br/>Tamil ⇄ English"]
-    DIG["📸 Snap-to-Digitise<br/>vision extraction"]
+    NOTIF["📣 Notification service<br/>outbox · channel ladder · cost meter"]
+    AIG["🧠 AI gateway<br/>India-region · quotas · eval"]
   end
 
-  subgraph DATA["Data"]
+  subgraph DATA["Data · per cell"]
     direction TB
-    PG[("🐘 PostgreSQL<br/>row-level security")]
-    RD[("⚡ Redis<br/>live state · pub/sub · queues")]
-    OBJ[("🗂️ Object storage")]
-    AUD[("🧾 Audit log")]
+    PG[("🐘 PostgreSQL<br/>FORCE RLS · PITR")]
+    TS[("📈 Event store<br/>partitioned · 90-day")]
+    AUD[("🧾 Audit log<br/>append-only")]
+    KMS[("🔑 KMS<br/>envelope keys")]
   end
 
-  subgraph EXT["External services"]
+  subgraph EXT["External"]
     direction TB
-    PGW{{"💳 Payment gateway · UPI"}}
-    WBA{{"💬 WhatsApp Business API"}}
-    PUSH{{"🔔 Push · SMS"}}
-    LLM{{"🧠 LLM · STT · TTS · Vision"}}
-    MAP{{"🗺️ OSM · OSRM"}}
-    GPS{{"🚌 AIS-140 devices"}}
-    GOV{{"🏛️ EMIS · UDISE+ export"}}
+    PUSH{{"Push · SMS · IVR"}}
+    WBA{{"WhatsApp Business API"}}
+    PGW{{"Payment gateway"}}
+    AIX{{"STT · MT · LLM · OCR<br/>India-region / Bhashini"}}
+    EMIS{{"EMIS file formats"}}
   end
 
-  CL ==>|"HTTPS · WebSocket · WhatsApp"| ED
-  EXT -.->|"GPS pings · webhooks"| ED
+  CL ==>|"HTTPS"| ED
   ED ==> CORE
-  CORE <==>|"scoped tools"| AIL
+  CORE ==> SVC
   CORE ==> DATA
-  CORE -.->|"payments · push · maps · export"| EXT
-  AIL -.->|"model calls"| EXT
+  SVC -.->|"metered"| EXT
+  CORE -.->|"exports"| EXT
 
   classDef client fill:#E0E7FF,stroke:#4F46E5,stroke-width:1.5px,color:#1E1B4B
   classDef edg fill:#CFFAFE,stroke:#0891B2,stroke-width:1.5px,color:#083344
   classDef core fill:#DCFCE7,stroke:#16A34A,stroke-width:1.5px,color:#052E16
-  classDef ai fill:#FCE7F3,stroke:#DB2777,stroke-width:1.5px,color:#500724
+  classDef svc fill:#FCE7F3,stroke:#DB2777,stroke-width:1.5px,color:#500724
   classDef data fill:#FEF3C7,stroke:#D97706,stroke-width:1.5px,color:#451A03
   classDef ext fill:#F1F5F9,stroke:#64748B,stroke-width:1.5px,color:#0F172A
   classDef sig fill:#FDE047,stroke:#A16207,stroke-width:3px,color:#422006
-
-  class MA,WA,PUB,WAPP client
-  class GW,WS,ING,WH edg
-  class ID,ACA,COM,FEE,TRN,REC core
-  class AST ai
-  class PG,RD,OBJ,AUD data
-  class PGW,WBA,PUSH,LLM,MAP,GPS,GOV ext
-  class CUS,SPE,DIG sig
-
+  class MA,WA,PUB,LITE client
+  class GW,RT,WH,ING edg
+  class ID,ACA,FEE core
+  class NOTIF,AIG svc
+  class PG,TS,AUD,KMS data
+  class PUSH,WBA,PGW,AIX,EMIS ext
+  class HND,SYNC sig
   style CL fill:#6366F10F,stroke:#6366F1,stroke-dasharray:5 5
   style ED fill:#0891B20F,stroke:#0891B2,stroke-dasharray:5 5
   style CORE fill:#16A34A0F,stroke:#16A34A,stroke-dasharray:5 5
-  style AIL fill:#DB27770F,stroke:#DB2777,stroke-dasharray:5 5
+  style SVC fill:#DB27770F,stroke:#DB2777,stroke-dasharray:5 5
   style DATA fill:#D977060F,stroke:#D97706,stroke-dasharray:5 5
   style EXT fill:#64748B0F,stroke:#64748B,stroke-dasharray:5 5
 ```
-<sub>🟨 Yellow nodes = signature features. Solid arrows = request/data flow, dotted = realtime push or export.</sub>
+<sub>🟨 Yellow = signature capabilities. Thick arrows = request flow; dotted = outbound, metered integrations.</sub>
 
-**Design choices**
-- **Modular monolith first:** one deployable backend with strict module boundaries. It's cheap to run and easy to change, and modules can later be split into services (transport, custody and messaging are the first candidates).
-- **Tenant isolation in the database:** every row carries `institution_id`, enforced by PostgreSQL **row-level security**.
-- **Realtime off the hot path:** bus positions and custody events flow through Redis pub/sub to the WebSocket gateway, not through the main database.
-- **AI behind narrow interfaces:** the assistant can only call scoped tools, and speech, translation and vision are swappable adapters (cloud APIs or self-hosted Indic models).
-- **Every integration is an adapter:** payment gateway, WhatsApp provider, LLM/speech/vision vendors, maps and GPS device vendors can all be replaced.
-
-### 6.2 Data model: academics, fees and onboarding
+### 7.2 Scaling with cells
 ```mermaid
-erDiagram
-  INSTITUTION ||--o{ ACADEMIC_YEAR : runs
-  INSTITUTION ||--o{ STAFF : employs
-  INSTITUTION ||--o{ FEE_STRUCTURE : "approved (versioned)"
-  ACADEMIC_YEAR ||--o{ SECTION : contains
-  SECTION ||--o{ ENROLMENT : has
-  STUDENT ||--o{ ENROLMENT : "enrolled via"
-  STUDENT }o--o{ GUARDIAN : "cared for by"
-  STAFF ||--o{ SECTION : "class teacher of"
-  SECTION ||--o{ ATTENDANCE : records
-  SECTION ||--o{ HOMEWORK : assigned
-  FEE_STRUCTURE ||--o{ FEE_HEAD : lists
-  ENROLMENT ||--o{ INVOICE : billed
-  INVOICE ||--o{ PAYMENT : "settled by"
-  STAFF ||--o{ DIGITISE_JOB : uploads
+flowchart LR
+  U(["Users"]) --> R["🌐 Global router<br/>+ identity directory"]
+  R --> C1
+  R --> C2
+  R --> C3
+  subgraph C1["Cell 1 · up to ~1,000 schools"]
+    direction TB
+    A1["App replicas"] --> P1[("Postgres primary<br/>+ replica")]
+    A1 --> E1[("Event + audit stores")]
+  end
+  subgraph C2["Cell 2"]
+    direction TB
+    A2["App replicas"] --> P2[("Postgres primary<br/>+ replica")]
+    A2 --> E2[("Event + audit stores")]
+  end
+  subgraph C3["Cell n"]
+    direction TB
+    A3["App replicas"] --> P3[("Postgres primary<br/>+ replica")]
+    A3 --> E3[("Event + audit stores")]
+  end
+  P1 -.->|"cross-region backup"| DR[("🛟 DR copy<br/>RPO ≤ 5–15 min")]
+  P2 -.-> DR
+  P3 -.-> DR
 
-  INSTITUTION {
-    uuid id
-    string acad_id "AS-INST-xxxx"
-    string udise_code "optional"
-    string board "State / CBSE / ICSE"
-  }
-  STUDENT {
-    uuid id
-    string acad_id "AS-STU-xxxx"
-    string emis_id "optional, state"
-    string apaar_id "optional, consented"
-  }
-  FEE_STRUCTURE {
-    uuid id
-    string approval_ref "fee committee order"
-    date valid_from
-    date valid_to
-    bool locked
-  }
-  DIGITISE_JOB {
-    uuid id
-    string kind "attendance / marks / admissions"
-    string image_ref "auto-deleted"
-    float avg_confidence
-    string status "review / committed"
-  }
+  classDef app fill:#DCFCE7,stroke:#16A34A,color:#052E16
+  classDef store fill:#FEF3C7,stroke:#D97706,color:#451A03
+  classDef rtr fill:#CFFAFE,stroke:#0891B2,color:#083344
+  class A1,A2,A3 app
+  class P1,P2,P3,E1,E2,E3,DR store
+  class R,U rtr
+  style C1 fill:#16A34A0F,stroke:#16A34A,stroke-dasharray:5 5
+  style C2 fill:#16A34A0F,stroke:#16A34A,stroke-dasharray:5 5
+  style C3 fill:#16A34A0F,stroke:#16A34A,stroke-dasharray:5 5
 ```
 
-### 6.3 Data model: safety, communication and records
+**Design choices (revised after review)**
+- **Cells, not one big database.** Each cell serves up to ~1,000 schools with its own Postgres, event and audit stores, and a cross-region backup. A failure stays inside one cell.
+- **Three services split out from day one:** notifications (outbox pattern, per-channel rate limits, per-school cost metering), the realtime gateway, and event ingest. Everything else stays a modular monolith.
+- **Tenant isolation enforced in the database:** `FORCE ROW LEVEL SECURITY`, a non-owner application role, and automated cross-tenant tests in CI.
+- **Push-first messaging:** app push by default, WhatsApp for exceptions and replies, SMS/IVR for feature phones (see 9.4).
+- **AI behind one gateway:** India-region endpoints with zero data retention, per-school quotas, caching, an offline evaluation set of real Tamil audio and registers, and swappable providers, including a Bhashini adapter and self-hosted options.
+- **Offline-first where it matters:** attendance and the gate keep working without network and reconcile later.
+
+## 8. Data model
+
+### 8.1 Guardians, handover and consent
 ```mermaid
 erDiagram
-  STUDENT ||--o{ HANDOVER_EVENT : "custody timeline"
-  TRIP ||--o{ HANDOVER_EVENT : "bus events"
-  GUARDIAN ||--o{ AUTHORISED_PICKUP : registers
-  AUTHORISED_PICKUP }o--|| STUDENT : "may collect"
-  ROUTE ||--o{ STOP : has
-  ROUTE ||--o{ TRIP : "scheduled as"
-  VEHICLE ||--o{ TRIP : runs
-  STUDENT }o--o| STOP : "boards at"
-  NOTICE ||--o{ ACKNOWLEDGEMENT : collects
-  GUARDIAN ||--o{ ACKNOWLEDGEMENT : signs
-  GUARDIAN ||--o{ MESSAGE : "sends / receives"
-  STUDENT ||--o{ CREDENTIAL : "holds (wallet)"
-  GUARDIAN ||--o{ CONSENT_GRANT : gives
+  STUDENT ||--o{ GUARDIANSHIP : "has"
+  GUARDIAN ||--o{ GUARDIANSHIP : "holds"
+  STUDENT ||--o{ RESTRICTION : "protected by"
+  STUDENT ||--o{ PICKUP_AUTHORISATION : "may be collected by"
+  GUARDIAN ||--o{ PICKUP_AUTHORISATION : "grants"
+  STUDENT ||--o{ HANDOVER_EVENT : "school-day record"
+  STAFF ||--o{ HANDOVER_EVENT : "confirms"
+  GUARDIAN ||--o{ CONSENT_RECORD : "gives"
+  NOTICE ||--o{ ACKNOWLEDGEMENT : "collects"
+  GUARDIAN ||--o{ ACKNOWLEDGEMENT : "signs"
 
-  HANDOVER_EVENT {
+  GUARDIANSHIP {
     uuid id
-    string type "board / alight / gate-in / present / release"
-    string from_custodian
-    string to_custodian
-    string method "device / QR / driver tap / teacher"
-    datetime at
+    string legal_status "natural / court-appointed / informal"
+    bool verified_by_school
+    bool can_view_day_record
+    bool can_authorise_pickup
   }
-  AUTHORISED_PICKUP {
+  RESTRICTION {
     uuid id
-    string name
+    string kind "court order / safety flag"
+    string restricted_person
+    string set_by "school admin only"
+    bool fail_closed
+  }
+  PICKUP_AUTHORISATION {
+    uuid id
+    string adult_name
     string relation
-    string photo_ref "encrypted"
+    bool adult_acknowledged
     bool one_time
     datetime valid_until
   }
-  NOTICE {
+  HANDOVER_EVENT {
     uuid id
-    string type "diary / circular / permission slip"
-    bool needs_signature
-    datetime deadline
+    string type "arrived / present / released / boarded / dropped"
+    string method "gate scan / teacher / attendant tap"
+    string confirmer
+    string state "confirmed / unconfirmed / exception"
+    datetime at
+  }
+  CONSENT_RECORD {
+    uuid id
+    string purpose
+    string channel "app / Tamil audio / assisted"
+    bool granted
+    datetime at
+  }
+```
+
+### 8.2 Fees, sync and messaging
+```mermaid
+erDiagram
+  INSTITUTION ||--o{ FEE_STRUCTURE : "approved (versioned)"
+  FEE_STRUCTURE ||--o{ FEE_HEAD : "lists"
+  ENROLMENT ||--o{ INVOICE : "billed"
+  INVOICE ||--o{ PAYMENT : "settled by"
+  INSTITUTION ||--o{ SYNC_JOB : "imports / exports"
+  GUARDIAN ||--o{ MESSAGE : "sends / receives"
+
+  FEE_STRUCTURE {
+    uuid id
+    string approval_ref "fee committee order"
+    bool locked
+    bool publicly_disclosed
+  }
+  PAYMENT {
+    uuid id
+    string mode "UPI / card / cash / cheque / DD"
+    string receipt_no
+    string recorded_by
+  }
+  SYNC_JOB {
+    uuid id
+    string kind "Snap import / Excel import / EMIS export / Tally export"
+    string status "review / committed"
+    int fields_dual_signed
+    datetime image_delete_by "≤ 7 days"
   }
   MESSAGE {
     uuid id
     string original_lang "ta / en"
-    string original_text
     string translated_text
-    string audio_ref "deleted after transcription"
-  }
-  CREDENTIAL {
-    uuid id
-    string type "transfer-record / event / achievement"
-    string signature "Ed25519"
-    string status "active / revoked"
-  }
-  CONSENT_GRANT {
-    uuid id
-    string purpose
-    string recipient
-    datetime expires_at
+    bool auto_translated
+    string channel "push / WhatsApp / SMS / IVR"
+    datetime audio_delete_by "≤ 24 h"
   }
 ```
 
-## 7. How each feature works and performs
+## 9. How each feature works
 
-### 7.1 Foundation + Snap-to-Digitise ⭐
-**Onboarding a school in one day.** The setup wizard runs school profile → academic year → classes and sections → staff → students and guardians. Excel/CSV import auto-maps columns and previews errors before commit.
-
-**Snap-to-Digitise** turns paper into data without retyping:
+### 9.1 Snap & Sync (free tier)
 ```mermaid
 flowchart LR
-  A(["📸 Teacher photographs<br/>register or marks sheet"]) --> B["Quality check<br/>blur · glare · crop"]
-  B -->|retake| A
-  B --> C["Vision model<br/>table → structured rows"]
-  C --> D["Roster matching<br/>names ↔ class list"]
-  D --> E{"Confidence<br/>per cell"}
-  E -->|high| F["Auto-filled"]
-  E -->|low| G["Highlighted<br/>for review"]
-  F & G --> H(["✅ Teacher confirms"])
-  H --> I[("Committed<br/>+ audit log")]
-  H -.-> J["🗑️ Image deleted after<br/>retention window"]
+  A(["📄 Paper register<br/>or Excel"]) --> B["Captured in-app by<br/>AcadStart onboarding staff"]
+  B --> C["OCR + roster matching"]
+  C --> D{"High-risk field?<br/>name · DOB · guardian"}
+  D -->|"yes"| E["Dual sign-off<br/>school + operator"]
+  D -->|"no"| F["Single review"]
+  E & F --> G[("Committed + audit")]
+  G --> H["📤 EMIS-format export"]
+  G --> I["🌐 Fee-disclosure page"]
+  B -.-> J["🗑️ Images deleted<br/>within 7 days"]
 
   classDef step fill:#E0E7FF,stroke:#4F46E5,color:#1E1B4B
   classDef ai fill:#FCE7F3,stroke:#DB2777,color:#500724
   classDef ok fill:#DCFCE7,stroke:#16A34A,color:#052E16
   classDef warn fill:#FEF3C7,stroke:#D97706,color:#451A03
   class A,B,J step
-  class C,D,E ai
-  class F,H,I ok
-  class G warn
+  class C ai
+  class D,E warn
+  class F,G,H,I ok
 ```
-- **Roster-aware:** extracted names are matched against the class list, so handwriting errors snap to real students.
-- **Human in the loop:** nothing is committed without the teacher's confirmation, and low-confidence cells are highlighted.
-- **Works for:** daily attendance registers, marks registers, old admission registers (bulk back-filling).
-- **Logins and IDs:** phone + OTP for everyone. Permanent internal IDs (`AS-INST-…`, `AS-TCH-…`, `AS-STU-…`). UDISE+ code, EMIS ID and APAAR ID are optional linked fields, never primary keys. Aadhaar is never required.
-- **Targets:** a 1,000-student school live within **one working day**; a 40-row register page digitised and confirmed in **under 2 minutes**; **≥ 95%** of cells correct before review.
+- **Operator-run, not teacher self-service:** trained AcadStart staff digitise during onboarding, which keeps errors contained and gets a school live in 1–3 days.
+- **Collects only what the school already lawfully holds.** No new sensitive fields; caste, religion and health are off by default.
+- **EMIS-ready exports** are validated against real templates with a real school, so staff stop typing the same data twice. AcadStart never scrapes or writes to state systems.
+- **Fee-disclosure page:** generated from the school's approved fee structure. It's free for every school, because transparency shouldn't be a paid feature.
 
-### 7.2 Attendance: offline-first
+### 9.2 Safe Handover at the gate
+Designed for the real dismissal: ~300 children in 15 minutes, two gates, rain, a weak network.
+
 ```mermaid
 sequenceDiagram
   autonumber
-  participant T as 👩‍🏫 Teacher app
-  participant L as 📦 On-device DB
-  participant API as ⚙️ Backend
-  participant N as 🔔 Notifications
-  actor P as 👨‍👩‍👧 Parent
-  rect rgba(79, 70, 229, 0.08)
-  Note over T,L: Works with no network
-  T->>L: Mark absentees (everyone present by default)
-  L-->>T: Saved locally ✓
-  end
+  actor PA as 👨‍👩‍👧 Guardian
+  participant APP as 📱 Parent app / SMS
+  participant SRV as 🛡️ Handover service
+  participant GA as 🛂 Gate device
+  actor AD as 🧑 Collecting adult
   rect rgba(22, 163, 74, 0.08)
-  Note over L,API: Sync when online
-  L->>API: Push batch (idempotent, versioned)
-  API->>API: Resolve conflicts + audit trail
-  API->>N: Absent list + custody check
-  N->>P: "Arjun is marked absent today"
+  Note over PA,GA: Before dismissal (pre-staging)
+  PA->>APP: Manage approved adults · one-time pass with PIN
+  APP->>SRV: Store (adult must acknowledge their own entry)
+  SRV->>GA: Push signed release bundle for today · restrictions included
   end
-```
-- A class of 40 is marked in **under 30 seconds**. Absence alerts arrive **within 5 minutes** of sync.
-- Attendance is also a Custody Chain checkpoint (see 7.5). "Arrived at gate but not marked present" raises an exception.
-
-### 7.3 Digital diary and permission slips
-```mermaid
-sequenceDiagram
-  autonumber
-  participant AD as 🏫 School office
-  participant CO as 📣 Communication
-  actor PA as 👨‍👩‍👧 Parent
   rect rgba(8, 145, 178, 0.08)
-  AD->>CO: New slip · "Zoo trip on 21 Nov · sign by 15 Nov"
-  CO->>PA: App + WhatsApp notification in Tamil or English
-  PA->>CO: Tap "I consent" + OTP
-  CO-->>AD: Live board · 312 signed · 41 pending
-  CO->>PA: Auto-reminder to pending parents 24 h before deadline
+  Note over GA,AD: At the gate (works offline)
+  AD->>GA: Short-lived QR, pass PIN, or name on list
+  GA->>GA: Verify locally against signed bundle
+  alt Restriction on this child
+    GA-->>AD: ⛔ Hold · call office (fail-closed)
+  else Approved adult
+    GA-->>AD: ✅ Staff visual check · release siblings together
+    GA->>SRV: Release event (queued if offline)
+    SRV-->>APP: "Released to Amma at Gate 2 · confirmed by staff"
+  else Unknown adult
+    GA-->>AD: Hold · office calls the guardian
+  end
   end
 ```
-- Replaces the paper diary: teacher notes, circular acknowledgements and event consent, each with a timestamped, verifiable sign-off.
-- Any optional payment linked to a slip is handled only where the school's approved fee rules permit it, and is kept separate from tuition fees.
-- **Target:** acknowledgement status visible to the school in **real time**.
+- **Restrictions first:** court orders and safety flags are set **only by school admins**, can't be overridden at the gate, and fail closed even offline.
+- **Throughput:** sibling batch release, class-wise pre-staging before the bell, and a "name on list" lane for grandparents without smartphones keep each handover to a few seconds.
+- **Adults consent too:** a person added as an approved adult acknowledges it themselves. Photos are optional, never used for face matching, and deleted when removed from the list.
+- **QR safety:** short-lived, device-bound codes plus a staff visual check, so a screenshot alone isn't enough. Guardians are alerted whenever the pickup list changes.
 
-### 7.4 Fees and payments: approved heads only
-```mermaid
-sequenceDiagram
-  autonumber
-  participant A as 🏫 Admin
-  participant F as 💳 Fee service
-  actor P as 👨‍👩‍👧 Parent
-  participant G as 🏦 Payment gateway
-  rect rgba(217, 119, 6, 0.08)
-  Note over A,F: Setup
-  A->>F: Fee structure + approval reference
-  F->>F: Lock · only approved heads billable
-  end
-  rect rgba(22, 163, 74, 0.08)
-  Note over F,G: Collect
-  F->>P: Invoice + dues reminder
-  P->>G: Pay by UPI or card
-  G-->>F: Signed webhook · payment captured
-  F->>F: Verify, idempotent update, allocate to heads
-  F->>P: Digital receipt
-  F->>A: Collection dashboard updated
-  end
-```
-- **Approved-heads lock:** invoices may only contain heads from the active approved structure, matching Tamil Nadu's private-school fee regulation.
-- **No hidden parent charges:** no app or convenience fee is added for parents.
-- **Public fee-disclosure page**, generated from the locked structure.
-- **Money never touches AcadStart:** the gateway settles directly to the school's bank account. A nightly reconciliation job catches missed webhooks.
-- **Target:** receipt **≤ 10 s** after payment.
-
-### 7.5 Transport, Safe Handover and the Custody Chain ⭐
-**The Custody Chain** treats the child's day as a series of verified handovers between custodians. Normal handovers are logged quietly; parents and the school are alerted only on exceptions.
+### 9.3 The school-day handover record
+An **event-only** record of handovers the school actually observed. There's no continuous tracking, and nothing ever turns green just because no exception was raised.
 
 ```mermaid
 stateDiagram-v2
   direction LR
-  state "🏠 With family" as Home
-  state "🚌 On morning bus" as BusIn
-  state "🚪 Entered school gate" as Gate
-  state "📚 Present in class" as InClass
-  state "🚌 On return bus" as BusOut
-  state "🤝 Handed to authorised adult" as Released
-  state "⚠️ Exception" as Exception
+  state "❔ Not yet seen" as Unseen
+  state "🚪 Arrived · gate or teacher" as Arrived
+  state "📚 Present · teacher confirmed" as Present
+  state "🤝 Released · staff confirmed" as Released
+  state "🚌 Dropped · attendant confirmed" as Dropped
+  state "⚠️ Needs attention" as Attention
 
-  [*] --> Home
-  Home --> BusIn : boarded · device or driver tap
-  Home --> Gate : dropped by parent · gate scan
-  BusIn --> Gate : bus arrived · gate scan
-  Gate --> InClass : marked present
-  InClass --> BusOut : boarded return bus
-  InClass --> Released : released at gate · QR verified
-  BusOut --> Released : dropped at stop · guardian confirmed
+  [*] --> Unseen
+  Unseen --> Arrived : gate scan or teacher mark
+  Arrived --> Present : attendance confirmed
+  Present --> Released : gate release
+  Present --> Dropped : bus drop tap (term 2)
   Released --> [*]
-
-  BusIn --> Exception : no gate scan in 20 min
-  Gate --> Exception : not present by first period
-  InClass --> Exception : pickup by unlisted adult
-  BusOut --> Exception : missed stop or off-route
+  Dropped --> [*]
+  Unseen --> Attention : not seen by first period
+  Present --> Attention : hold at gate
+  Arrived --> Attention : left before release
 
   classDef ok fill:#DCFCE7,stroke:#16A34A,color:#052E16
+  classDef neutral fill:#F1F5F9,stroke:#64748B,color:#0F172A
   classDef move fill:#CFFAFE,stroke:#0891B2,color:#083344
   classDef alert fill:#FEE2E2,stroke:#DC2626,stroke-width:2px,color:#7F1D1D
-  class Home,InClass,Released ok
-  class BusIn,Gate,BusOut move
-  class Exception alert
+  class Unseen neutral
+  class Arrived,Dropped move
+  class Present,Released ok
+  class Attention alert
 ```
+- **Every entry shows who confirmed it and how.** Unconfirmed is shown as unconfirmed, never as safe.
+- **Attendance is confirmed, not assumed:** no "everyone present by default" shortcut.
+- **Per-guardian visibility:** separated families and safety-flagged children get event-only views with no location detail, controlled by the school.
+- **It is an aid to staff, not a guarantee.** Written procedures, staff training and the school's duty of care remain the safety system.
 
-**What the parent sees** (one timeline, in Tamil or English):
-
-| Time | Event | Verified by |
-|---|---|---|
-| 07:42 | Boarded Bus 3 at Gandhi Nagar stop | Bus attendant tap + GPS |
-| 08:15 | Entered school, Gate 1 | Gate scan |
-| 08:30 | Present in Class 5B | Teacher attendance |
-| 15:40 | Handed to *Amma* at Gate 2 | Rotating QR + photo check |
-
-**Safe Handover at the gate:**
-```mermaid
-sequenceDiagram
-  autonumber
-  actor PA as 👨‍👩‍👧 Parent
-  participant APP as 📱 Parent app
-  participant CU as 🛡️ Custody service
-  participant GA as 🛂 Gate staff app
-  actor AD as 🧑 Adult collecting
-  rect rgba(22, 163, 74, 0.08)
-  Note over PA,CU: Before dismissal
-  PA->>APP: Register authorised adults · photo + relation
-  PA->>APP: Or issue a one-time pass for today
-  APP->>CU: Store pass · time window
-  end
-  rect rgba(8, 145, 178, 0.08)
-  Note over GA,AD: At the gate
-  AD->>GA: Shows rotating QR or pass
-  GA->>CU: Verify child ↔ adult + time window
-  alt Authorised
-    CU-->>GA: ✅ Photo + name for visual check
-    GA->>CU: Confirm handover
-    CU-->>APP: "Handed to Ravi (uncle) at Gate 2"
-  else Not authorised
-    CU-->>GA: ⛔ Do not release
-    CU-->>APP: 🚨 Alert parent + admin
-  end
-  end
-```
-
-**Bus tracking pipeline, built for the 7:30 am rush:**
+### 9.4 Messaging: push-first channel ladder
 ```mermaid
 flowchart LR
-  subgraph SRC["Sources"]
-    D1["📡 AIS-140 device"]
-    D2["📱 Driver app<br/>fallback"]
-    SIM["🧪 Route simulator<br/>demo + load tests"]
-  end
-  SRC -->|ping every 5–10 s| ING["Ingest<br/>normalise · de-jitter"]
-  ING --> POS[("Redis<br/>latest position")]
-  ING --> ETA["ETA engine<br/>polyline + history"]
-  ETA --> GEO{"Geofence rules"}
-  GEO -->|2 stops away| NOTIF["🔔 Parent alert"]
-  GEO -->|arrived · off-route| CUS["🛡️ Custody Chain"]
-  POS --> PS["Pub/Sub per trip"] --> WSG["WebSocket nodes"] --> MAP(["🗺️ Parent live map<br/>own child's bus only"])
-  ING -.->|batched| HIST[("Trip history")]
+  EVT(["Message to a guardian"]) --> T{"Type"}
+  T -->|"routine<br/>diary · slips"| P["📱 App push"]
+  T -->|"exception<br/>absence · hold"| W["💬 WhatsApp utility"]
+  T -->|"reply in open window"| W2["💬 WhatsApp service"]
+  P -->|"not delivered<br/>in 15 min"| S["✉️ SMS · DLT"]
+  W -->|"no WhatsApp"| S
+  S -->|"feature phone<br/>critical only"| V["☎️ IVR call in Tamil"]
+  P & W & W2 & S & V --> M[("💰 Cost meter<br/>per school cap")]
 
-  classDef src fill:#E0E7FF,stroke:#4F46E5,color:#1E1B4B
-  classDef proc fill:#CFFAFE,stroke:#0891B2,color:#083344
-  classDef store fill:#FEF3C7,stroke:#D97706,color:#451A03
-  classDef out fill:#DCFCE7,stroke:#16A34A,color:#052E16
-  classDef sig fill:#FDE047,stroke:#A16207,stroke-width:3px,color:#422006
-  class D1,D2,SIM src
-  class ING,ETA,GEO,PS,WSG proc
-  class POS,HIST store
-  class NOTIF,MAP out
-  class CUS sig
-  style SRC fill:#6366F10F,stroke:#6366F1,stroke-dasharray:5 5
+  classDef cheap fill:#DCFCE7,stroke:#16A34A,color:#052E16
+  classDef mid fill:#FEF3C7,stroke:#D97706,color:#451A03
+  classDef dear fill:#FEE2E2,stroke:#DC2626,color:#7F1D1D
+  classDef meter fill:#E0E7FF,stroke:#4F46E5,color:#1E1B4B
+  class P cheap
+  class W,W2,S mid
+  class V dear
+  class M,EVT,T meter
 ```
-- **Hardware first, phone as backup:** many school buses already carry mandated AIS-140 trackers, so AcadStart integrates those instead of selling hardware.
-- **Peak-load math:** 1,500 buses × 1 ping / 5 s ≈ 300 msg/s, which is small. The real peak is ~50,000 parents watching at 7:30 am, handled by horizontally scaled WebSocket nodes, with fallback to a cached 15-second poll.
-- **Privacy by scope:** a parent sees only their own child's bus, only during that trip.
-- **Targets:** map **≤ 10 s** behind reality; ETA error **≤ 3 min**; custody-exception alert **≤ 60 s** after the rule triggers; handover confirmation to the parent **≤ 30 s** after a gate scan.
+- **Translated two-way messaging:** a teacher writes in English and the parent reads Tamil; a parent replies by Tamil voice note and the teacher reads English text with the original transcript. Translations are labelled automatic, and the original is one tap away.
+- **High-stakes messages** (fees, safety, holds) use **human-written, pre-translated templates**, never free-form machine translation.
+- **WhatsApp is disclosed and optional.** Parents can choose app, SMS or IVR only.
 
-### 7.6 Voice-first Tamil assistant + two-way translated messaging ⭐
+### 9.5 Parent assistant: deterministic by design
 ```mermaid
 sequenceDiagram
   autonumber
   actor P as 👨‍👩‍👧 Parent
-  participant W as 💬 WhatsApp
-  participant S as 🗣️ Speech + Translation
-  participant AI as 🤖 Assistant
-  participant T as 🔧 Scoped tools
-  participant TC as 👩‍🏫 Teacher app
+  participant CH as 💬 Channel
+  participant AIG as 🧠 AI gateway
+  participant T as 🔧 Read-only tools
+  participant SCH as 🏫 School office
   rect rgba(219, 39, 119, 0.08)
-  Note over P,T: Ask the school by voice
-  P->>W: 🎙️ Voice note in Tamil
-  W->>S: Audio
-  S->>AI: Tamil transcript
-  AI->>T: get_bus_eta(child) · get_fee_dues(child)
-  T-->>AI: Bus 3 is 6 min away · ₹4,500 due 15 Nov
-  AI->>S: Answer text in Tamil
-  S-->>W: 🔊 Voice reply + text
-  W-->>P: Reply in Tamil
+  P->>CH: Voice note or text in Tamil
+  CH->>AIG: Transcribe (India-region) · detect intent
+  alt One of four supported questions
+    AIG->>T: attendance_today · fee_due · circulars · slip_status
+    T-->>AIG: Verified record + timestamp
+    AIG-->>CH: Templated answer in Tamil · "as of 09:10"
+  else Anything else · complaint · safety · custody
+    AIG->>SCH: Create ticket · no AI answer
+    AIG-->>CH: "Forwarded to the school office"
   end
-  rect rgba(79, 70, 229, 0.08)
-  Note over TC,P: Talk to the teacher across languages
-  TC->>S: "Please send the signed form tomorrow" (English)
-  S->>W: Tamil translation, tagged auto-translated
-  W-->>P: Message in Tamil
-  P->>W: 🎙️ Tamil voice reply
-  W->>S: Audio
-  S-->>TC: English text + original Tamil transcript
+  CH-->>P: Reply as text (+ voice in Voice Plus)
   end
 ```
-- **Tool-calling, not open data access:** the assistant can only call narrow tools (`get_homework`, `get_attendance`, `get_fee_dues`, `get_bus_eta`, `get_custody_timeline`, `get_circulars`, `get_menu`), and only for children linked to the verified phone number.
-- **Languages:** Tamil, English and code-mixed "Tanglish", by text or voice. Translations are always tagged as automatic, with the original one tap away.
-- **School glossary:** class names, subjects and staff names are kept untranslated, to avoid mistranslating proper nouns.
-- **Escalation:** complaints, sensitive or out-of-scope questions become tickets for the school office.
-- **Cost control:** a small fast model handles routine questions, with a larger model only for complex ones. Common answers (today's menu) are cached, and each school has a message quota.
-- **Targets:** text reply **≤ 5 s**; voice reply **≤ 8 s**; ≥ 70% of routine office queries answered without staff.
+- **No advice and no improvisation:** answers come from verified records through templates, with a timestamp. Anything outside the four supported questions goes to a human.
+- **Measured before claimed:** a test set of real, noisy Tamil voice notes and a published accuracy report come before Voice Plus launches. A Wizard-of-Oz pilot (staff answering behind the interface) validates demand first.
+- **No action by voice:** the assistant can read, but it can't change anything (fees, pickups, slips).
 
-### 7.7 Identity and verifiable records
-```mermaid
-sequenceDiagram
-  autonumber
-  participant S1 as 🏫 Current school
-  participant R as 📜 Records service
-  actor G as 👨‍👩‍👧 Guardian
-  participant S2 as 🏫 New school / organiser
-  rect rgba(217, 119, 6, 0.08)
-  Note over S1,G: Issue
-  S1->>R: Issue credential · event, achievement, transfer record
-  R->>R: Sign with school key (Ed25519) + QR
-  R->>G: Appears in the child's wallet
-  end
-  rect rgba(22, 163, 74, 0.08)
-  Note over G,S2: Share with consent
-  S2->>G: Request records
-  G->>R: Approve (OTP) · choose items · set expiry
-  R->>S2: Time-limited access link
-  S2->>R: Verify signature + revocation ✓
-  end
-```
-- **Parent-held, consent-based**, verifiable by anyone via QR (W3C Verifiable Credentials data model).
-- **Complements the official TC** issued through the state system (EMIS in Tamil Nadu); it doesn't replace it.
-- **Never shared by default:** conduct remarks, health notes, custody logs. No cross-school profiles of children.
+### 9.6 Digital diary and permission slips
+Circulars, diary notes and event consent go out by push (or SMS/IVR). The guardian signs with one tap (or an assisted, recorded Tamil audio consent), and the school sees a live "signed / pending" board with automatic reminders. Optional payments linked to slips are handled only where the school's approved fee rules allow, separately from tuition.
 
-### 7.8 Management dashboard
-Live tiles for attendance %, custody exceptions, buses on the road, fee collection vs. due, unsigned slips and open parent tickets. Drill down by class and section. Exports in EMIS/UDISE+-friendly formats, so staff don't type the same data twice.
+### 9.7 Starter ERP fees (schools with no fee system)
+- **Approved heads only:** invoices may only use heads from the locked, approved fee structure, matching Tamil Nadu's private-school fee rules.
+- **Counter + online:** cash, cheque and DD recorded at the counter with numbered receipts, plus UPI/card via a licensed gateway that settles straight to the school.
+- **Accounts-friendly:** Tally/CSV export, concessions, refunds and reversals with an audit trail.
+- **Dignity:** fee status is never shown to teachers or students; no "defaulter" lists in class.
+- **Never a first-week-of-June experiment:** schools that already have a fee system keep it, and AcadStart only reads and reconciles during term 1.
 
-## 8. Privacy, security & compliance by design
-| Area | Approach |
+### 9.8 Bus Safety (from term 2, 2027)
+- **Taps are the source of truth:** the bus attendant taps boarded/dropped for each child, offline-capable, and these feed the handover record.
+- **Location is optional and honest:** where a tracking-device vendor provides an API, AcadStart shows positions with a data-quality score per bus. Otherwise there's no live map. Freshness targets reflect real device latency (20–60 s), not marketing.
+- **Field trial first:** about 20 buses, several device vendors and several phone brands, before any commitment to schools.
+
+## 10. Trust, safety & compliance
+The short version. The full design is in [docs/TRUST_AND_SAFETY.md](docs/TRUST_AND_SAFETY.md).
+
+| Principle | How it's enforced |
 |---|---|
-| **Children's data (DPDP Act 2023 + Rules 2025)** | School = data fiduciary, AcadStart = processor. Verifiable guardian consent. Purpose limitation to education and child safety. **No ads, no profiling or behaviour scoring of children, no facial recognition.** |
-| **Custody Chain data** | Handover and location logs visible only to the child's guardians and authorised staff. Detailed logs kept for a short, configurable window (default 90 days), then summarised. Pickup photos encrypted and shown only at the gate during verification. |
-| **Voice and images** | Voice notes deleted after transcription (default 24 h). Scanned register images deleted after confirmation + a short retention window. AI providers are contractually barred from training on school data. |
-| **Data residency** | All data hosted in India. |
-| **Tenant isolation** | PostgreSQL row-level security; per-tenant encryption keys for sensitive fields. |
-| **Access control** | Role-based; teachers see only their sections, parents only their children, gate staff only dismissal verification. All admin actions are audit-logged. |
-| **Security** | TLS, encryption at rest, OTP rate limits, signed webhooks, secrets vault, dependency scanning, **third-party security audit (VAPT) before any real data**. |
-| **Fee regulation** | Approved-heads lock, approval references, public disclosure, no parent-side app fees. |
-| **Payments** | Licensed gateway; direct settlement to the school; AcadStart never holds funds. |
-| **Prototype rule** | **Synthetic data only** until the security audit and legal review of consent flows are done. |
+| **No parent fees, no ads, no data sales, no model training on school data** | Written into contracts; no ad SDKs in apps; AI vendors contractually barred from training |
+| **Children's data under the DPDP Act 2023 and Rules 2025** | School = data fiduciary; AcadStart = processor under a data-processing agreement; purpose register per data element; retention schedule; core duties met before the ~May 2027 compliance date |
+| **Separated families and safety risks** | Guardian legal-status model; school-set restrictions that fail closed; per-guardian visibility; event-only records |
+| **Honest claims** | "Assists staff", not "guarantees safety"; every record shows its confirmer; unconfirmed is never shown as safe |
+| **Data location** | Primary data stored in India; AI processed in India-region endpoints with zero retention where available; a **public sub-processor list** names every third party (e.g., WhatsApp) |
+| **State systems** | EMIS-format exports only; no scraping; official TCs stay with EMIS; APAAR never fetched or shared; Aadhaar never collected |
+| **Consent people can understand** | Tamil audio consent, assisted enrolment, per-purpose choices, defaults off |
+| **Accessibility** | WCAG 2.1 AA / GIGW-aligned, Tamil screen-reader support, SMS/IVR for feature phones |
+| **Independent assurance before real data** | CERT-In-empanelled security audit, lawyer's opinion on DPDP scope and roles, and an incident playbook covering CERT-In's 6-hour reporting. **Synthetic data only until then.** |
 
-## 9. Game plan
+## 11. Production-grade bar
+AcadStart is benchmarked against production school systems (international and Indian). The full checklist and capability comparison are in [docs/PRODUCTION_READINESS.md](docs/PRODUCTION_READINESS.md). Highlights that gate the pilot:
+- **Security:** phishing-resistant MFA for all staff, just-in-time and school-visible support access (the root cause of a major 2024 school-data breach abroad), forced RLS with cross-tenant tests, KMS envelope encryption, device-bound sessions.
+- **Reliability:** point-in-time recovery, **RPO ≤ 15 min / RTO ≤ 4 h** for the pilot, restore drills, **99.9% in 06:30–09:30 and 14:30–17:30**, status page.
+- **Operations:** a Tamil support desk covering the morning and dismissal windows, an onboarding playbook, a named school champion, training under one hour.
+- **Exit and portability:** full data export at any time, contractually guaranteed.
+
+## 12. Roadmap
 ```mermaid
 gantt
-  title AcadStart · prototype to pilot (indicative)
+  title AcadStart · design to first paying cluster (indicative)
   dateFormat YYYY-MM-DD
   axisFormat %b %Y
-  section Phase 0 · Validate
-  Clickable demo M0                      :active, p0a, 2026-11-15, 21d
-  School conversations and pilot commitments :p0b, 2026-11-25, 75d
-  section Phase 1 · Prototype
-  M1 Foundation + Snap-to-Digitise       :p1a, 2026-12-01, 25d
-  M2 Daily core + Digital diary          :p1b, after p1a, 21d
-  M3 Fees and payments                   :p1c, after p1b, 25d
-  M4 Transport + Custody Chain           :crit, p1d, after p1c, 28d
-  M5 Voice assistant + translation       :crit, p1e, after p1d, 21d
-  M6 Identity and records                :p1f, after p1e, 18d
-  section Phase 2 · Pilot
-  Security audit and legal review        :p2a, 2027-04-20, 30d
-  Pilot onboarding                       :p2b, 2027-05-05, 30d
-  Go-live with academic year             :milestone, 2027-06-04, 0d
-  section Phase 3 · Scale-up
-  Next-tier features and new districts   :p3, 2027-07-01, 180d
+  section Foundations
+  Company formation and agreements          :f1, 2026-12-01, 31d
+  Registrations · banking · messaging · payments · stores :f2, 2027-01-01, 75d
+  section Validate and sell
+  Clickable demo                             :v1, 2026-12-01, 21d
+  School demos and pilot agreements          :crit, v2, 2026-12-10, 67d
+  Pilot gate · signed agreements             :milestone, 2027-02-15, 0d
+  section Build pilot scope
+  Safe Day core · gate · alerts · slips      :b1, 2027-02-01, 45d
+  Messaging · Snap and Sync · exports · disclosure page :b2, 2027-02-15, 44d
+  Code freeze                                :milestone, 2027-04-01, 0d
+  section Assure
+  Legal review · DPDP · contracts            :a1, 2027-03-01, 45d
+  Security audit and fixes                   :crit, a2, 2027-04-01, 40d
+  Admin data import before vacation          :a3, 2027-04-12, 14d
+  section Pilot
+  On-site onboarding                         :p1, 2027-06-01, 12d
+  Go-live                                    :milestone, 2027-06-14, 0d
+  Measure and improve                        :p2, 2027-06-14, 78d
+  section Expand
+  Voice Plus beta                            :e1, 2027-07-15, 45d
+  Bus Safety field trial                     :e2, 2027-09-01, 60d
+  Starter ERP marks and report card          :e3, 2027-09-01, 75d
+  Open standard v0.1 · EMIS exchange and fee disclosure :e4, 2027-05-01, 45d
+  Peak selling season · first cluster       :e5, 2027-12-01, 120d
+  Formal pilot proposal via startup channels :e6, 2028-04-01, 60d
 ```
 
-### Phase 0: Validate (now → Feb 2027)
-- **Build:** M0 clickable demo, leading with the Custody Chain timeline, a Tamil voice-note exchange and a Snap-to-Digitise run.
-- **Do:** demo to ~10–15 private schools (Coimbatore and Chennai first); capture their top pains, current tools and decision makers.
-- **Exit criteria:** **≥ 5 schools committed to a pilot** for the June 2027 academic year. Otherwise revisit scope before writing production code.
+### Gates (we stop, pivot or continue on evidence)
+| Gate | When | Continue if |
+|---|---|---|
+| Pilot gate | 15 Feb 2027 | ≥ 5 schools sign pilot agreements, ≥ 3 with payment; median willingness to pay supports the Safe Day price |
+| Readiness gate | 1 Apr – late May 2027 | Code frozen; security audit passed; legal review complete. **Otherwise no real child data in June** |
+| Adoption gate | 31 Aug 2027 | ≥ 50% of parents active weekly; handovers logged on ≥ 80% of school days; ≤ 3 support tickets per school per week; zero privacy incidents |
+| Renewal gate | 30 Nov 2027 | ≥ 3 pilots renew on paid terms; ≥ 25 qualified schools in the pipeline |
+| Cluster gate | 31 Mar 2028 | ≥ 25 paying schools; gross margin ≥ 50% |
 
-### Phase 1: Prototype (Dec 2026 → Apr 2027)
-Build M1 → M6 on synthetic data, one module at a time, each with a demo script, seed data for a fictional Tamil Nadu school, automated tests for critical paths (fee lock, webhooks, consent, tenant isolation, custody exception rules) and load tests for the morning peak.
-**Exit criteria:** a full simulated school day runs end to end:
-- A paper register is snapped and imported.
-- Attendance is marked offline and synced.
-- A permission slip is signed.
-- A fee is paid by UPI (test mode).
-- Two buses are tracked, and the Custody Chain completes for a class, with one simulated exception caught.
-- A parent asks by Tamil voice note and a teacher replies in English.
-- A certificate is issued and verified by QR.
+### Working with government
+We don't seek endorsement of a single vendor. Instead, in order:
+1. **Comply and listen:** fee disclosure, EMIS formats, DPDP processor duties; formal channels only.
+2. **Contribute neutral tools:** open-source the EMIS data-exchange format and the fee-disclosure generator for every vendor and the department to use.
+3. **Earn a formal pilot:** a time-boxed, publicly evaluated pilot through official startup programmes, once paid traction exists.
+4. **Help write the standard:** minimum criteria for school platforms (EMIS exchange, fee disclosure, child-data duties, handover logging). Then meet them first.
 
-### Phase 2: Pilot (Apr → Jul 2027)
-- Security audit; legal review of consent flows and data-processing agreements.
-- On-ground onboarding with Snap-to-Digitise; teacher training (≤ 1 hour); gate staff training (≤ 30 min); parent rollout via WhatsApp invite links.
-- **Exit criteria (first 8 weeks):** ≥ 70% of parents active weekly; ≥ 60% of fees paid online; custody timeline complete for ≥ 95% of bus-riding students; ≥ 80% slip sign-off within deadline; zero data-isolation incidents.
+See [docs/STRATEGY.md](docs/STRATEGY.md).
 
-### Phase 3: Scale-up (from Jul 2027)
-Grow by district cluster, ship the most-requested items below, harden infrastructure, and add Puducherry and further states through configurable regional compliance packs.
-
-## 10. Scale-up features (open-ended)
-> This list is **intentionally open-ended**: it grows with what schools, parents and teachers actually ask for. Pilot feedback sets the priorities, not this order. Have an idea? Open an issue with the `feature-idea` label.
-
-**Next tier (first candidates after the pilot)**
-- [ ] **Fee AutoPay + sibling wallet**: UPI AutoPay mandates for monthly or term fees, one account for all children (even across AcadStart schools), reminders timed to salary dates
-- [ ] **State Sync Pack**: enter once, generate ready-to-upload EMIS/UDISE+ files with a "what's due" checklist
-- [ ] **Parent learning nudges**: 2–3 short Tamil/English messages a week on what the child is learning and a 5-minute home activity
-- [ ] **Attendance nudges**: research-informed, non-shaming outreach to parents of frequently absent children, with teacher escalation
-- [ ] **NEP Holistic Progress Card**: learning-outcome (mastery) gradebook with self, peer and parent inputs
-- [ ] **Teacher Copilot**: lesson-plan drafts from the syllabus calendar, worksheets from the exact chapter, report-card remark drafts (teacher approves)
-- [ ] **Verified Event Passport**: inter-school events and olympiads registered with verified records, results issued back as credentials
-
-**Academics**
-- [ ] Exams, marks entry and report cards (State Board, CBSE and ICSE formats)
-- [ ] Automatic timetable generation (constraint solver) and substitution management
-- [ ] Curriculum coverage tracking
-- [ ] LMS: study material, online classes, quizzes
-- [ ] Co-curricular and sports records; house points
-
-**Parents & students**
-- [ ] School-supplies marketplace: booklists, uniforms and stationery from local vendors, **parent's free choice**, transparent pricing, fully separate from school fees
-- [ ] Parent–teacher meeting scheduling
-- [ ] Leave requests and early pick-up requests (into Safe Handover)
-- [ ] Cafeteria pre-orders, allergy flags and canteen wallet
-- [ ] Student portfolio and achievements timeline
-- [ ] More languages (Hindi, Malayalam, Telugu, Kannada, …)
+## 13. Scale-up features (open-ended)
+> This list is **intentionally open-ended**. Pilot feedback sets the priorities, not this order. Every item must pass the same trust and production bar. Have an idea? Open an issue with the `feature-idea` label.
 
 **Safety & transport**
-- [ ] RFID/NFC cards as extra Custody Chain scan methods
-- [ ] SOS/panic-button integration with AIS-140 devices
-- [ ] Anonymous safe-reporting channel for students and parents to the counsellor or POCSO committee
+- [ ] Bus Safety with device-vendor integrations and per-bus data-quality scores
+- [ ] RFID/NFC cards as an additional gate and bus tap method (no biometrics)
+- [ ] SOS/panic-button event integration from tracking devices
 - [ ] Visitor management and gate passes
-- [ ] Driver behaviour analytics (speeding, harsh braking) from device data
-- [ ] Route optimisation for new admissions
+- [ ] Safe-reporting channel to the counsellor or POCSO committee, **only with a trained, documented school process**
 
-**Management & operations**
-- [ ] Admissions CRM: enquiries, applications, follow-ups
-- [ ] HR, staff attendance and payroll (via payroll-provider integrations)
-- [ ] Library, inventory, assets and hostel
-- [ ] Multi-campus and school-chain dashboards
-- [ ] Fee instalments/EMI via licensed financing partners
-- [ ] Accounting exports (Tally etc.) and GST-ready reports
+**Teaching & learning**
+- [ ] Marks entry and term report cards (Samacheer Kalvi and CBSE formats)
+- [ ] Holistic progress records aligned with the **Tamil Nadu State Education Policy** and board requirements
+- [ ] Teacher Copilot: lesson-plan, worksheet and remark drafts (teacher approves)
+- [ ] Parent learning nudges in Tamil (what the child is learning + a 5-minute home activity)
+- [ ] Attendance nudges for frequent absence, non-shaming, with teacher follow-up
+- [ ] Timetable generation and substitution management
 
-**Identity, records & openness**
-- [ ] Teacher-held verified profile (qualifications and service history, consent-based)
-- [ ] DigiLocker integration (subject to approval as a partner)
-- [ ] Deeper EMIS / UDISE+ / APAAR interoperability, subject to official access
-- [ ] Open API + webhooks on an open data standard, with one-click full export (no lock-in)
-- [ ] Alumni records and verified transcripts
+**Office & operations**
+- [ ] Fee AutoPay (UPI mandates) and sibling accounts, opt-in only
+- [ ] Admissions enquiries and applications
+- [ ] Staff attendance, leave and payroll (via payroll-provider integrations)
+- [ ] Library, inventory and assets
+- [ ] Multi-campus chain dashboards and SSO
 
-**Platform**
-- [ ] White-label apps for school chains
-- [ ] Higher-education edition (credits, semesters, placements)
-- [ ] Puducherry, then other states, via regional compliance packs
+**Records & interoperability**
+- [ ] Verifiable event and achievement certificates (QR-checkable), developed with department input
+- [ ] Deeper EMIS interoperability, if and when official access is offered
+- [ ] DigiLocker as an issuer or requester, subject to approval
+- [ ] Open API and webhooks on a published data standard
+
+**Parents & community**
+- [ ] School-supplies marketplace: parent's free choice, local vendors, transparent pricing, fully separate from fees, never tied to the school's revenue
+- [ ] More languages (Hindi, Malayalam, Telugu, Kannada, …)
 - [ ] _…your idea here_
 
-## 11. Tech stack
+## 14. Tech stack
 | Layer | Choice | Why |
 |---|---|---|
-| Mobile app | **Flutter** (one app, role-based views incl. gate mode) | One codebase for Android and iOS; fast on 2 GB Android phones; offline SQLite; camera and QR built in |
-| Web admin | **Next.js + TypeScript + Tailwind** | Fast to build data-heavy admin screens |
-| Backend | **Python (FastAPI)** as a modular monolith | Strong AI ecosystem, typed, async |
-| Database | **PostgreSQL** + row-level security | Integrity for fees, custody and records; tenant isolation in the DB |
-| Realtime | **Redis** pub/sub + **WebSockets**; **MQTT/TCP** device ingest | Live maps and custody events without touching the main DB |
-| Maps | **OpenStreetMap + OSRM** (self-hosted), optional commercial maps | Predictable costs |
-| Messaging | **WhatsApp Business API**, FCM/APNs push, DLT-registered SMS fallback | Parents already live on WhatsApp |
-| Payments | **Licensed Indian payment gateway** (UPI, cards, netbanking) | Direct settlement to schools |
-| AI: assistant | **LLM with tool-calling** (small model for routine, larger for complex) | Strict tool scoping; Tamil/English |
-| AI: speech | **Tamil/English STT + TTS** (cloud APIs or Indic open models such as AI4Bharat) | Voice-first parents |
-| AI: translation | **LLM or Indic MT models** (e.g., IndicTrans2) with a school glossary | Accurate names and school terms |
-| AI: vision | **Vision-language model + OCR** with roster matching | Snap-to-Digitise |
-| Credentials | **Ed25519**, W3C Verifiable Credentials, QR | Verifiable without the platform |
-| Infra | Docker, India-region cloud, GitHub Actions CI | Simple start; split modules as needed |
-| Observability | Structured logs, metrics, tracing, uptime alerts | The morning rush must never surprise us |
+| Mobile | **Flutter**, one app with role views (parent, teacher, gate, attendant) | 2 GB Android performance; offline SQLite; camera and QR |
+| Web admin | **Next.js + TypeScript** | Data-heavy admin screens |
+| Backend | **Python (FastAPI)** modular monolith per cell + split notification, realtime and ingest services | Fast iteration with failure isolation where it matters |
+| Database | **PostgreSQL** with FORCE RLS, PITR, monthly partitions | Integrity and tenant isolation in the database |
+| Event & audit stores | **TimescaleDB or ClickHouse** (events, 90-day hot), append-only audit store (12+ months) | Keeps high-volume events off the core database |
+| Realtime | **Redis** pub/sub + WebSockets with a cached-poll fallback | Peak-time resilience |
+| Messaging | **Push (FCM/APNs)** first, **WhatsApp Business API** for exceptions, **SMS (DLT)** and **IVR** fallbacks | Cost control and reach to feature phones |
+| AI | **AI gateway**: India-region STT, MT and LLM endpoints with zero retention; **Bhashini** adapter; self-hostable Indic models (e.g., AI4Bharat) | Data location, cost control, provider independence |
+| Security | KMS envelope encryption, phishing-resistant staff MFA, JIT access, Play Integrity, SIEM | The bar for children's data |
+| Payments | Licensed Indian payment gateway; direct settlement to schools | AcadStart never holds funds |
+| Infra | Containers on India-region cloud, IaC, GitHub Actions, feature flags, staged rollout | Repeatable, reversible releases |
 
-## 12. Planned repository layout
+## 15. Non-functional targets
+| Metric | Pilot (≤ 100 schools) | Scale (1,000–5,000 schools) |
+|---|---|---|
+| Availability | 99.5% overall · **99.9% in 06:30–09:30 and 14:30–17:30** | same, per cell |
+| Recovery | RPO ≤ 15 min · RTO ≤ 4 h | RPO ≤ 5 min · RTO ≤ 1 h |
+| API latency (p95) | ≤ 300 ms | ≤ 400 ms read · ≤ 800 ms write at peak |
+| Gate release (per child, online or offline) | ≤ 10 s, siblings together | same |
+| Release confirmation to guardian | p95 ≤ 30 s online; queued offline | p95 ≤ 60 s |
+| "Needs attention" alert | p95 ≤ 90 s | p95 ≤ 120 s |
+| Concurrent parent sessions | 10,000 (load-tested at 3×) | 300,000+ with cached polling |
+| Assistant reply (text / voice) | p95 ≤ 8 s / ≤ 15 s | same |
+| Tamil voice-note transcription | word error measured and published; ≤ 30% target | ≤ 25% after tuning |
+| Snap & Sync | ≥ 90% of rows need no edit after roster match; high-risk fields dual-signed | measured per school |
+| Onboarding | 1 day with clean Excel; 1–3 days with paper digitisation | assisted |
+| Devices | Android 8+, 2 GB RAM; app ≤ 30 MB; SMS/IVR fallback | same |
+| Crash-free sessions | ≥ 99.5% | ≥ 99.8% |
+
+## 16. Planned repository layout
 ```
 acadstart/
 ├── apps/
-│   ├── mobile/            # Flutter app: parent · teacher · student · driver · gate
-│   ├── admin-web/         # Next.js admin panel
-│   └── demo/              # M0 clickable demo
+│   ├── mobile/            # Flutter: parent · teacher · gate · attendant
+│   ├── admin-web/         # Next.js: owner · office · principal
+│   └── demo/              # clickable demo
 ├── services/
-│   └── api/               # FastAPI modular monolith
-│       ├── identity/      ├── academics/     ├── communication/
-│       ├── fees/          ├── transport/     ├── custody/
-│       ├── records/       └── ai/            # assistant · speech · translation · digitise
-├── tools/
-│   ├── route-simulator/   # replays bus routes for demos and load tests
-│   └── seed-data/         # synthetic Tamil Nadu school (incl. sample paper registers)
-├── infra/                 # docker-compose, deployment, CI
-└── docs/                  # ADRs, API docs, runbooks
+│   ├── core/              # FastAPI modular monolith (identity, guardians, attendance,
+│   │                      #   diary, handover, fees, sync)
+│   ├── notifications/     # outbox · channel ladder · cost meter
+│   ├── realtime/          # WebSocket + cached poll
+│   ├── ingest/            # taps · device-vendor adapters
+│   └── ai-gateway/        # STT · MT · LLM · OCR adapters, quotas, eval harness
+├── standards/             # open EMIS-exchange format + fee-disclosure generator
+├── eval/                  # Tamil audio and register test sets (consented / synthetic)
+├── infra/                 # IaC, cells, CI/CD, runbooks
+└── docs/                  # strategy, trust & safety, readiness, red-team review, ADRs
 ```
 
-## 13. Non-functional targets
-| Metric | Prototype target |
-|---|---|
-| API latency (p95) | ≤ 300 ms |
-| Bus position freshness on the parent map | ≤ 10 s |
-| Handover confirmation to the parent after a gate scan | ≤ 30 s |
-| Custody exception alert after the rule triggers | ≤ 60 s |
-| Concurrent parent viewers at peak | 50,000 (load-tested) |
-| Payment receipt after capture | ≤ 10 s |
-| Assistant reply (text / voice) | ≤ 5 s / ≤ 8 s |
-| Snap-to-Digitise: 40-row page reviewed and committed | < 2 min, ≥ 95% cells correct pre-review |
-| Mobile app install size | ≤ 30 MB |
-| Devices | Android 8+ with 2 GB RAM on 4G; attendance works offline |
-| School onboarding | 1,000-student school live in 1 working day |
-| Availability (pilot) | 99.5% monthly, prioritised for 7–9 am and 2–5 pm |
-
-## 14. Glossary
+## 17. Glossary
 | Term | Meaning |
 |---|---|
-| **AIS-140** | Indian standard for vehicle tracking devices and emergency buttons in public and school transport |
-| **APAAR ID** | "One Nation One Student" academic ID, generated with parental consent |
-| **Custody Chain** | AcadStart's verified, door-to-door log of who is responsible for a child at each point of the school day |
-| **DPDP Act** | Digital Personal Data Protection Act 2023, India's data-protection law, with special rules for children |
-| **EMIS** | Tamil Nadu's Educational Management Information System, the state's system of record for students and schools |
-| **UDISE+** | National school database; issues school codes and student numbers (PEN) |
-| **TC** | Transfer Certificate, issued when a student leaves a school |
-| **Fee committee** | State body that fixes or approves private-school fees |
-| **Verifiable credential** | A digitally signed record whose authenticity can be checked independently |
+| **EMIS** | Tamil Nadu's Educational Management Information System, the state's system of record for students and schools (incl. official Transfer Certificates) |
+| **TNSED / APPA** | State apps for schools and parent–teacher communication. AcadStart complements, never competes with, state channels |
+| **DPDP Act** | Digital Personal Data Protection Act 2023 and Rules 2025, India's data-protection law, with specific duties for children's data |
+| **Data fiduciary / processor** | The school decides why data is processed (fiduciary); AcadStart processes it on the school's behalf (processor) |
+| **APAAR** | A national student ID; consent must be optional. AcadStart doesn't integrate with it |
+| **AIS-140** | Indian standard for vehicle tracking devices in public transport |
+| **CERT-In** | India's computer emergency response team; incidents must be reported within 6 hours |
+| **VAPT** | Vulnerability assessment and penetration testing, an independent security audit |
+| **RPO / RTO** | Maximum data loss / maximum time to restore after a failure |
+| **Bhashini** | Government of India's language-technology platform for Indian languages |
+| **Fee committee** | Tamil Nadu body that fixes or approves private-school fees |
 
-## 15. Contributing & license
-The project is in its design phase and not yet open for code contributions. Feedback and ideas are welcome via **Issues** (`feature-idea`, `question`).
+## 18. Documents, contributing & license
+| Document | What's in it |
+|---|---|
+| [docs/STRATEGY.md](docs/STRATEGY.md) | Positioning, segment, wedge, pricing logic, sequencing, government engagement path, gates |
+| [docs/TRUST_AND_SAFETY.md](docs/TRUST_AND_SAFETY.md) | Child-safety design, guardians and restrictions, AI rules, data map, consent, retention, incident response |
+| [docs/PRODUCTION_READINESS.md](docs/PRODUCTION_READINESS.md) | Capability benchmark vs production systems, launch checklist |
+| [docs/RED_TEAM_REVIEW.md](docs/RED_TEAM_REVIEW.md) | How the plan was attacked, what was found, and what changed |
 
-**License:** not yet chosen. Until a license is added, all rights are reserved by the author.
+The project is in its design phase and not yet open for code contributions. Feedback is welcome via **Issues** (`feature-idea`, `question`).
+
+**License:** not yet chosen. Until a license is added, all rights are reserved by the author. The planned open standards (EMIS exchange format, fee-disclosure generator) will be released under an open license.
 
 ---
 <div align="center"><sub>Maintained by <a href="https://github.com/Vijay190899">@Vijay190899</a></sub></div>
