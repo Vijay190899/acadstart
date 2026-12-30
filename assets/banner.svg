@@ -1,0 +1,187 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="400" viewBox="0 0 1280 400" role="img" aria-labelledby="title desc">
+  <title id="title">AcadStart</title>
+  <desc id="desc">AcadStart: every parent answered in Tamil, every child accounted for. A teacher writes "Trip tomorrow. Please sign the slip." in English and the parent's phone shows it in Tamil on WhatsApp with a permission slip to sign. The parent replies with a Tamil voice note, and the teacher reads it in English: "Meena has a fever; she'll stay home."</desc>
+  <style>
+    .flow { stroke-dasharray: 3 7; animation: flow 1.4s linear infinite; }
+    .flow.back { animation-direction: reverse; }
+    .bar { transform-box: fill-box; transform-origin: center; animation: pulse 1.1s ease-in-out infinite alternate; }
+    .node { animation: glow 2.4s ease-in-out infinite; }
+    .node.late { animation-delay: 1.2s; }
+    @keyframes flow { to { stroke-dashoffset: -20; } }
+    @keyframes pulse { from { transform: scaleY(0.45); } to { transform: scaleY(1); } }
+    @keyframes glow { 0%, 100% { opacity: 0.35; } 50% { opacity: 0.9; } }
+    @media (prefers-reduced-motion: reduce) { .flow, .bar, .node { animation: none; } }
+  </style>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#071c20"/>
+      <stop offset="0.55" stop-color="#0c3a38"/>
+      <stop offset="1" stop-color="#11524b"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#f7c948"/>
+      <stop offset="1" stop-color="#ee8a2f"/>
+    </linearGradient>
+    <linearGradient id="accentV" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f7c948"/>
+      <stop offset="1" stop-color="#ee8a2f"/>
+    </linearGradient>
+    <radialGradient id="glowWarm" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#f3a93c" stop-opacity="0.30"/>
+      <stop offset="1" stop-color="#f3a93c" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowCool" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#2dd4bf" stop-opacity="0.16"/>
+      <stop offset="1" stop-color="#2dd4bf" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="glass" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.11"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0.04"/>
+    </linearGradient>
+    <linearGradient id="rim" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.35"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0.06"/>
+    </linearGradient>
+    <linearGradient id="paper" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f6f1e7"/>
+      <stop offset="1" stop-color="#efe7d8"/>
+    </linearGradient>
+    <filter id="shadow" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="14" stdDeviation="16" flood-color="#000000" flood-opacity="0.45"/>
+    </filter>
+    <filter id="soft" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="2" stdDeviation="2" flood-color="#3b2a10" flood-opacity="0.15"/>
+    </filter>
+    <marker id="tipWarm" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#f7c948"/>
+    </marker>
+    <marker id="tipCool" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#7fe0cf"/>
+    </marker>
+    <clipPath id="screen"><rect x="1018" y="36" width="204" height="380" rx="26"/></clipPath>
+  </defs>
+
+  <!-- background -->
+  <rect width="1280" height="400" fill="url(#bg)"/>
+  <circle cx="240" cy="110" r="330" fill="url(#glowCool)"/>
+  <circle cx="1095" cy="230" r="300" fill="url(#glowWarm)"/>
+
+  <!-- kolam lattice -->
+  <g fill="none" stroke="#ffffff" stroke-opacity="0.07" stroke-width="1.4"><rect x="945.0" y="60.0" width="40" height="40" rx="11" transform="rotate(45 965 80)"/><rect x="915.0" y="90.0" width="40" height="40" rx="11" transform="rotate(45 935 110)"/><rect x="885.0" y="120.0" width="40" height="40" rx="11" transform="rotate(45 905 140)"/><rect x="855.0" y="150.0" width="40" height="40" rx="11" transform="rotate(45 875 170)"/><rect x="825.0" y="180.0" width="40" height="40" rx="11" transform="rotate(45 845 200)"/><rect x="975.0" y="90.0" width="40" height="40" rx="11" transform="rotate(45 995 110)"/><rect x="945.0" y="120.0" width="40" height="40" rx="11" transform="rotate(45 965 140)"/><rect x="915.0" y="150.0" width="40" height="40" rx="11" transform="rotate(45 935 170)"/><rect x="885.0" y="180.0" width="40" height="40" rx="11" transform="rotate(45 905 200)"/><rect x="855.0" y="210.0" width="40" height="40" rx="11" transform="rotate(45 875 230)"/><rect x="1005.0" y="120.0" width="40" height="40" rx="11" transform="rotate(45 1025 140)"/><rect x="975.0" y="150.0" width="40" height="40" rx="11" transform="rotate(45 995 170)"/><rect x="945.0" y="180.0" width="40" height="40" rx="11" transform="rotate(45 965 200)"/><rect x="915.0" y="210.0" width="40" height="40" rx="11" transform="rotate(45 935 230)"/><rect x="885.0" y="240.0" width="40" height="40" rx="11" transform="rotate(45 905 260)"/><rect x="1035.0" y="150.0" width="40" height="40" rx="11" transform="rotate(45 1055 170)"/><rect x="1005.0" y="180.0" width="40" height="40" rx="11" transform="rotate(45 1025 200)"/><rect x="975.0" y="210.0" width="40" height="40" rx="11" transform="rotate(45 995 230)"/><rect x="945.0" y="240.0" width="40" height="40" rx="11" transform="rotate(45 965 260)"/><rect x="915.0" y="270.0" width="40" height="40" rx="11" transform="rotate(45 935 290)"/><rect x="1065.0" y="180.0" width="40" height="40" rx="11" transform="rotate(45 1085 200)"/><rect x="1035.0" y="210.0" width="40" height="40" rx="11" transform="rotate(45 1055 230)"/><rect x="1005.0" y="240.0" width="40" height="40" rx="11" transform="rotate(45 1025 260)"/><rect x="975.0" y="270.0" width="40" height="40" rx="11" transform="rotate(45 995 290)"/><rect x="945.0" y="300.0" width="40" height="40" rx="11" transform="rotate(45 965 320)"/></g>
+  <g fill="#f7c948" fill-opacity="0.22"><circle cx="965" cy="80" r="2.2"/><circle cx="935" cy="110" r="2.2"/><circle cx="905" cy="140" r="2.2"/><circle cx="875" cy="170" r="2.2"/><circle cx="845" cy="200" r="2.2"/><circle cx="995" cy="110" r="2.2"/><circle cx="965" cy="140" r="2.2"/><circle cx="935" cy="170" r="2.2"/><circle cx="905" cy="200" r="2.2"/><circle cx="875" cy="230" r="2.2"/><circle cx="1025" cy="140" r="2.2"/><circle cx="995" cy="170" r="2.2"/><circle cx="965" cy="200" r="2.2"/><circle cx="935" cy="230" r="2.2"/><circle cx="905" cy="260" r="2.2"/><circle cx="1055" cy="170" r="2.2"/><circle cx="1025" cy="200" r="2.2"/><circle cx="995" cy="230" r="2.2"/><circle cx="965" cy="260" r="2.2"/><circle cx="935" cy="290" r="2.2"/><circle cx="1085" cy="200" r="2.2"/><circle cx="1055" cy="230" r="2.2"/><circle cx="1025" cy="260" r="2.2"/><circle cx="995" cy="290" r="2.2"/><circle cx="965" cy="320" r="2.2"/></g>
+  <g fill="#ffffff" fill-opacity="0.05">
+    <circle cx="40" cy="372" r="2"/><circle cx="70" cy="372" r="2"/><circle cx="100" cy="372" r="2"/><circle cx="130" cy="372" r="2"/><circle cx="160" cy="372" r="2"/>
+    <circle cx="40" cy="28" r="2"/><circle cx="70" cy="28" r="2"/><circle cx="100" cy="28" r="2"/>
+  </g>
+
+  <!-- mark: two speech bubbles, A behind and அ in front -->
+  <g>
+    <path d="M104 58 h42 a10 10 0 0 1 10 10 v30 a10 10 0 0 1 -10 10 h-2 v12 l-12 -12 h-28 a10 10 0 0 1 -10 -10 v-30 a10 10 0 0 1 10 -10 z" fill="#0c3a38" stroke="#7fe0cf" stroke-opacity="0.75" stroke-width="2.5"/>
+    <text x="135" y="91" text-anchor="middle" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="22" font-weight="700" fill="#7fe0cf">A</text>
+    <path d="M70 92 h48 a10 10 0 0 1 10 10 v36 a10 10 0 0 1 -10 10 h-30 l-15 15 v-15 h-3 a10 10 0 0 1 -10 -10 v-36 a10 10 0 0 1 10 -10 z" fill="url(#accent)" stroke="#0c3a38" stroke-width="3"/>
+    <text x="94" y="133" text-anchor="middle" font-family="'Noto Sans Tamil', 'Nirmala UI', 'Tamil Sangam MN', Latha, sans-serif" font-size="28" font-weight="700" fill="#0b2a2e">அ</text>
+  </g>
+  <text x="170" y="152" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="74" font-weight="800" fill="#ffffff" letter-spacing="-1">AcadStart</text>
+  <rect x="174" y="170" width="132" height="6" rx="3" fill="url(#accent)"/>
+
+  <text x="80" y="214" font-family="'Noto Sans Tamil', 'Nirmala UI', 'Tamil Sangam MN', Latha, sans-serif" font-size="19" font-weight="600" fill="#f7c948">ஒவ்வொரு பெற்றோருக்கும் தமிழில் பதில்.</text>
+  <text x="80" y="252" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="25" fill="#d5e8e4">Every parent answered in Tamil.</text>
+  <text x="80" y="285" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="25" fill="#d5e8e4">Every child accounted for.</text>
+
+  <g font-size="16" font-weight="600">
+    <rect x="80" y="314" rx="16" width="150" height="32" fill="#ffffff" fill-opacity="0.07" stroke="#f7c948" stroke-opacity="0.55"/>
+    <text x="155" y="335.5" text-anchor="middle" fill="#f7c948" font-family="'Noto Sans Tamil', 'Nirmala UI', Inter, 'Segoe UI', sans-serif">தமிழ் ⇄ English</text>
+    <rect x="242" y="314" rx="16" width="206" height="32" fill="#ffffff" fill-opacity="0.07" stroke="#f7c948" stroke-opacity="0.55"/>
+    <text x="345" y="335.5" text-anchor="middle" fill="#f7c948" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">WhatsApp · SMS · voice</text>
+    <rect x="460" y="314" rx="16" width="146" height="32" fill="#ffffff" fill-opacity="0.07" stroke="#f7c948" stroke-opacity="0.55"/>
+    <text x="533" y="335.5" text-anchor="middle" fill="#f7c948" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">no parent fees</text>
+  </g>
+
+  <!-- teacher panel (English) -->
+  <g filter="url(#shadow)">
+    <rect x="648" y="58" width="282" height="284" rx="22" fill="url(#glass)" stroke="url(#rim)" stroke-width="1.2"/>
+  </g>
+  <g font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">
+    <circle cx="674" cy="86" r="11" fill="#7fe0cf" fill-opacity="0.18" stroke="#7fe0cf" stroke-opacity="0.6"/>
+    <path d="M669 91 v-6 l5 -4 l5 4 v6 z" fill="#7fe0cf"/>
+    <text x="692" y="91" font-size="14" font-weight="600" fill="#e6f1ef">Teacher</text>
+    <text x="912" y="91" text-anchor="end" font-size="12.5" fill="#9cc5bf">Class 3B · English</text>
+    <line x1="664" y1="106" x2="914" y2="106" stroke="#ffffff" stroke-opacity="0.08"/>
+
+    <!-- sent message -->
+    <rect x="712" y="118" width="200" height="56" rx="16" fill="#1d6a62"/>
+    <text x="728" y="141" font-size="15.5" fill="#ffffff">Trip tomorrow.</text>
+    <text x="728" y="162" font-size="15.5" fill="#ffffff">Please sign the slip.</text>
+
+    <!-- slip tracker -->
+    <text x="666" y="198" font-size="12.5" fill="#9cc5bf">Slip · signed</text>
+    <text x="912" y="198" text-anchor="end" font-size="12.5" font-weight="700" fill="#f7c948">38 / 41</text>
+    <rect x="666" y="206" width="246" height="6" rx="3" fill="#ffffff" fill-opacity="0.10"/>
+    <rect x="666" y="206" width="228" height="6" rx="3" fill="url(#accent)"/>
+
+    <!-- received message, transcribed from Tamil voice -->
+    <rect x="666" y="230" width="226" height="94" rx="16" fill="#ffffff" fill-opacity="0.08" stroke="#f7c948" stroke-opacity="0.45"/>
+    <g transform="translate(682 250)" fill="#f7c948"><rect x="0" y="-2.5" width="2.4" height="5" rx="1.2"/><rect x="5" y="-4.5" width="2.4" height="9" rx="1.2"/><rect x="10" y="-6.5" width="2.4" height="13" rx="1.2"/><rect x="15" y="-4.0" width="2.4" height="8" rx="1.2"/><rect x="20" y="-6.0" width="2.4" height="12" rx="1.2"/><rect x="25" y="-3.0" width="2.4" height="6" rx="1.2"/><rect x="30" y="-5.0" width="2.4" height="10" rx="1.2"/><rect x="35" y="-2.5" width="2.4" height="5" rx="1.2"/></g>
+    <text x="728" y="254" font-size="11.5" fill="#f7c948">Tamil voice note · 0:09</text>
+    <text x="682" y="281" font-size="15.5" fill="#ffffff">“Meena has a fever;</text>
+    <text x="682" y="302" font-size="15.5" fill="#ffffff">she’ll stay home.”</text>
+    <text x="682" y="317" font-size="10.5" fill="#9cc5bf">Translated · original one tap away</text>
+  </g>
+
+  <!-- translation flows -->
+  <path class="flow" d="M915 146 C 958 146, 972 124, 1006 124" fill="none" stroke="#f7c948" stroke-width="2.2" stroke-linecap="round" marker-end="url(#tipWarm)"/>
+  <path class="flow back" d="M1006 252 C 972 252, 958 276, 897 276" fill="none" stroke="#7fe0cf" stroke-width="2.2" stroke-linecap="round" marker-end="url(#tipCool)"/>
+  <circle class="node" cx="962" cy="135" r="21" fill="#f7c948" fill-opacity="0.25"/>
+  <circle cx="962" cy="135" r="15" fill="url(#accent)"/>
+  <text x="962" y="141" text-anchor="middle" font-family="'Noto Sans Tamil', 'Nirmala UI', 'Tamil Sangam MN', Latha, sans-serif" font-size="15" font-weight="700" fill="#0b2a2e">அ</text>
+  <circle class="node late" cx="958" cy="264" r="21" fill="#7fe0cf" fill-opacity="0.25"/>
+  <circle cx="958" cy="264" r="15" fill="#7fe0cf"/>
+  <text x="958" y="269.5" text-anchor="middle" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="800" fill="#0b2a2e">A</text>
+
+  <!-- parent phone (Tamil) -->
+  <g filter="url(#shadow)">
+    <rect x="1008" y="26" width="224" height="410" rx="36" fill="#0a1a1c" stroke="url(#rim)" stroke-width="1.5"/>
+  </g>
+  <g clip-path="url(#screen)">
+    <rect x="1018" y="36" width="204" height="380" fill="url(#paper)"/>
+    <rect x="1018" y="36" width="204" height="56" fill="#11504a"/>
+    <rect x="1098" y="42" width="44" height="7" rx="3.5" fill="#0a1a1c"/>
+    <circle cx="1042" cy="72" r="12" fill="url(#accent)"/>
+    <text x="1042" y="77.5" text-anchor="middle" font-family="'Noto Sans Tamil', 'Nirmala UI', 'Tamil Sangam MN', Latha, sans-serif" font-size="13" font-weight="700" fill="#0b2a2e">அ</text>
+    <text x="1062" y="69" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#ffffff">Class 3B</text>
+    <text x="1062" y="84" font-family="'Noto Sans Tamil', 'Nirmala UI', 'Tamil Sangam MN', Latha, sans-serif" font-size="10.5" fill="#bfe3dc">பள்ளி · தமிழ்</text>
+
+    <!-- incoming Tamil message -->
+    <g filter="url(#soft)"><rect x="1028" y="102" width="172" height="64" rx="14" fill="#ffffff"/></g>
+    <text x="1040" y="125" font-family="'Noto Sans Tamil', 'Nirmala UI', 'Tamil Sangam MN', Latha, sans-serif" font-size="14" fill="#1b2b2a">நாளை சுற்றுலா.</text>
+    <text x="1040" y="146" font-family="'Noto Sans Tamil', 'Nirmala UI', 'Tamil Sangam MN', Latha, sans-serif" font-size="14" fill="#1b2b2a">கையொப்பமிடவும்.</text>
+    <text x="1040" y="160" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="9" fill="#8a948f">auto-translated · EN</text>
+
+    <!-- permission slip -->
+    <g filter="url(#soft)"><rect x="1028" y="174" width="162" height="58" rx="14" fill="#ffffff"/></g>
+    <rect x="1028" y="174" width="6" height="58" rx="3" fill="url(#accentV)"/>
+    <text x="1044" y="195" font-family="'Noto Sans Tamil', 'Nirmala UI', 'Tamil Sangam MN', Latha, sans-serif" font-size="12.5" font-weight="700" fill="#1b2b2a">அனுமதிச் சீட்டு</text>
+    <rect x="1044" y="204" width="114" height="20" rx="10" fill="#11504a"/>
+    <path d="M1053 214 l4 4 l7 -8" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="1070" y="218.5" font-family="'Noto Sans Tamil', 'Nirmala UI', 'Tamil Sangam MN', Latha, sans-serif" font-size="10.5" font-weight="600" fill="#ffffff">கையொப்பம்</text>
+
+    <!-- outgoing voice note -->
+    <g filter="url(#soft)"><rect x="1062" y="240" width="150" height="36" rx="14" fill="#cdeee6"/></g>
+    <circle cx="1080" cy="258" r="10" fill="#11504a"/>
+    <path d="M1077 253 L1085 258 L1077 263 Z" fill="#ffffff"/>
+    <g transform="translate(1096 258)" fill="#11504a"><rect class="bar" style="animation-delay:0.00s" x="0" y="-3.0" width="3.2" height="6" rx="1.6"/><rect class="bar" style="animation-delay:0.09s" x="7" y="-6.0" width="3.2" height="12" rx="1.6"/><rect class="bar" style="animation-delay:0.18s" x="14" y="-9.0" width="3.2" height="18" rx="1.6"/><rect class="bar" style="animation-delay:0.27s" x="21" y="-5.0" width="3.2" height="10" rx="1.6"/><rect class="bar" style="animation-delay:0.36s" x="28" y="-10.0" width="3.2" height="20" rx="1.6"/><rect class="bar" style="animation-delay:0.45s" x="35" y="-7.0" width="3.2" height="14" rx="1.6"/><rect class="bar" style="animation-delay:0.54s" x="42" y="-4.0" width="3.2" height="8" rx="1.6"/><rect class="bar" style="animation-delay:0.63s" x="49" y="-8.0" width="3.2" height="16" rx="1.6"/><rect class="bar" style="animation-delay:0.72s" x="56" y="-5.5" width="3.2" height="11" rx="1.6"/><rect class="bar" style="animation-delay:0.81s" x="63" y="-3.0" width="3.2" height="6" rx="1.6"/></g>
+    <text x="1200" y="262" text-anchor="end" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10" fill="#3f6b64">0:09</text>
+    <text x="1210" y="288" text-anchor="end" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="9" fill="#8a948f">✓✓ 7:42</text>
+
+    <!-- teacher's reply, translated -->
+    <g filter="url(#soft)"><rect x="1028" y="300" width="184" height="38" rx="14" fill="#ffffff"/></g>
+    <text x="1120" y="324" text-anchor="middle" font-family="'Noto Sans Tamil', 'Nirmala UI', 'Tamil Sangam MN', Latha, sans-serif" font-size="12.5" fill="#1b2b2a">குணமடைய வாழ்த்துகள்</text>
+
+    <!-- input bar -->
+    <rect x="1028" y="352" width="146" height="32" rx="16" fill="#ffffff"/>
+    <text x="1044" y="372.5" font-family="'Noto Sans Tamil', 'Nirmala UI', 'Tamil Sangam MN', Latha, sans-serif" font-size="11.5" fill="#9aa39f">செய்தி</text>
+    <circle cx="1196" cy="368" r="16" fill="url(#accent)"/>
+    <rect x="1192" y="358" width="8" height="13" rx="4" fill="#0b2a2e"/>
+    <path d="M1188 368 a8 8 0 0 0 16 0 M1196 376 v4" fill="none" stroke="#0b2a2e" stroke-width="2" stroke-linecap="round"/>
+  </g>
+</svg>

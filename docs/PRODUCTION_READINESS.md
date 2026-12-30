@@ -6,11 +6,10 @@ _What "government-grade" means for AcadStart, how the design compares with produ
 |---|---|---|---|---|---|
 | Admissions, marks, report cards, timetable, HR | ✅ broad | ✅ deep | ❌ | partial | Starter ERP only for no-ERP schools; otherwise **works alongside the school's ERP** |
 | Fees with counter cash/cheque + online, accounting export | ✅ | ✅ | ❌ | ❌ | ✅ Starter ERP (approved heads only) |
-| Public fee disclosure | rare | n/a | ❌ | ❌ | ✅ free for all schools |
-| EMIS-ready exports | varies | n/a | ❌ | native | ✅ core |
-| Gate release with restrictions, offline, sibling batch | ❌ | rare | ✅ (car-line style) | ❌ | ✅ core |
-| School-day handover record with confirmer provenance | ❌ | ❌ | partial | ❌ | ✅ core |
-| Tamil-first, voice-note messaging with translation | rare | ❌ | ❌ | Tamil UI | ✅ core |
+| Reaches parents with nothing to install (WhatsApp, SMS, voice) | WhatsApp reminders common | email + app | app | app + WhatsApp | ✅ core |
+| Gate release with restrictions, offline, sibling batch | gate passes common; restrictions and offline rare | rare | ✅ (car-line style) | ❌ | ✅ module |
+| School-day handover record with confirmer provenance | ❌ | ❌ | partial | ❌ | ✅ with the module |
+| Two-way Tamil ⇄ English messaging with voice-note transcription | not found in TN | ❌ | ❌ | Tamil UI | ✅ core |
 | SMS/IVR for feature phones | some SMS | some | ❌ | SMS | ✅ |
 | Independent security certifications | varies | common (ISO 27001 / SOC 2) | varies | govt audits | planned (see §3) |
 | Published uptime SLAs | rare | common | varies | n/a | planned (§2) |
@@ -32,7 +31,7 @@ _What "government-grade" means for AcadStart, how the design compares with produ
 - [ ] Just-in-time, tenant-scoped support access, visible to schools
 - [ ] FORCE RLS + cross-tenant tests in CI; KMS envelope encryption
 - [ ] Independent VAPT (CERT-In-empanelled) on web, API and Android; criticals closed; retest passed
-- [ ] Incident playbook: CERT-In 6-hour reporting, DPDP breach duties, Tamil/English parent notices; 180-day India log retention
+- [ ] Incident playbook: CERT-In 6-hour reporting, DPDP breach duties, Tamil/English parent notices; India log retention of 1 year (DPDP Rules 2025, r.6; CERT-In minimum 180 days)
 - [ ] Data-processing agreement per school; public sub-processor list; purpose register; retention schedule
 - [ ] Tamil/English privacy notices and consent flows (incl. audio); grievance contact
 - [ ] AI vendor agreements: India-region, zero retention, no training; prompt-injection tests
@@ -46,11 +45,11 @@ _What "government-grade" means for AcadStart, how the design compares with produ
 
 ### Product table stakes (pilot scope)
 - [ ] Guardian legal-status model, restrictions, per-guardian visibility
-- [ ] Gate release online/offline, sibling batch, "name on list" lane
-- [ ] Confirmed attendance (no default-present) and absence alerts
+- [ ] Gate release online/offline, sibling batch, "name on list" lane, pickup cards and one-time PINs (module schools)
+- [ ] Confirmed attendance (no default-present) from the school's one attendance source, and absence alerts
 - [ ] Slips and diary with signed/pending board
-- [ ] Translated messaging with human-written templates for high-stakes messages
-- [ ] EMIS-format exports validated against real templates with a real school
+- [ ] Translated two-way messaging with human-written templates for high-stakes messages
+- [ ] Published Tamil speech and translation evaluation on consented school messages
 - [ ] Starter ERP fees: approved heads, counter cash/cheque/DD, UPI, receipts, refunds, Tally/CSV export
 - [ ] Full data export for the school at any time
 
@@ -58,7 +57,9 @@ _What "government-grade" means for AcadStart, how the design compares with produ
 - [ ] Onboarding playbook (1–3 days), named school champion, teacher training ≤ 1 hour, gate training ≤ 30 min
 - [ ] Tamil support desk staffed for peak windows
 - [ ] WCAG 2.1 AA / GIGW-aligned audit; native Tamil QA
-- [ ] Play Store / App Store compliance (families and children's policies) cleared
+- [ ] Staff app store listing cleared
+- [ ] WhatsApp Business verification and a number for each pilot school; every template approved as utility; DLT SMS templates registered
+- [ ] Per-school cost meter with alert thresholds tested
 - [ ] Terms of service with clear safety disclaimers; cyber and E&O insurance
 - [ ] Crash-free sessions ≥ 99.5%
 

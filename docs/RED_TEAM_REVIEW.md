@@ -1,6 +1,13 @@
 # Red-Team Review: November 2026
 _The first blueprint (a feature-rich "one platform for everything", with three AI-heavy signature features) was attacked from seven perspectives. This document records what was found and what changed. Detailed working notes are kept privately._
 
+> **Later revisions.** The December 2026 [feasibility check](FEASIBILITY_CHECK.md) reversed three changes made here:
+> - finding 6 (push-first messaging) became WhatsApp for parents ([ADR-0002](adr/0002-parents-on-whatsapp-not-an-app.md));
+> - finding 13 and §3 (the free Snap & Sync tier with EMIS exports and a fee-disclosure page) were withdrawn ([ADR-0004](adr/0004-drop-unverified-emis-and-fee-page-claims.md));
+> - finding 4's dated gates became evidence-only gates ([ADR-0007](adr/0007-gates-by-evidence-not-dates.md)).
+>
+> This review is kept as it was written.
+
 ## 1. Perspectives
 | # | Perspective | Question asked |
 |---|---|---|

@@ -25,7 +25,8 @@ The role split will be confirmed by counsel. Where AcadStart itself would decide
 | Approved pickup adults | Releasing children to the right adult | Child safety; **the adult's own acknowledgement** | Until removed + 30 days |
 | Pickup-adult photos (optional) | Staff visual check | Consent of the adult | Deleted on removal; never used for face matching |
 | Voice notes | Transcription and translation | Guardian consent | Audio deleted ≤ 24 h after transcription |
-| Register images (Snap & Sync) | Digitising records the school already holds | School's instruction | Deleted ≤ 7 days |
+| Register images (onboarding) | Digitising records the school already holds | School's instruction | Deleted ≤ 7 days |
+| WhatsApp messages and metadata | Delivering school messages and parents' replies | School's instruction; disclosed to guardians at enrolment | Thread text per school policy; audio deleted ≤ 24 h after transcription |
 | Fee records | Billing within approved fee heads | School's legal obligations | Per accounting law |
 
 **Not collected:** Aadhaar, biometrics, caste or religion (unless the school is legally required and explicitly instructs it), health data (off by default), continuous location of children.
@@ -42,7 +43,7 @@ Real families are complicated, so the data model reflects that.
 | Risk | Safeguard |
 |---|---|
 | Child released to a barred person | School-set restriction, fail-closed, checked before any release |
-| Screenshot or forwarded QR | Short-lived, device-bound codes + staff visual check; one-time passes need a PIN |
+| Lost card or forwarded PIN | School-issued pickup cards are numbered and revocable; one-time PINs are tied to one named adult and one day, and used once; staff check visually every time |
 | No network at the gate | Signed daily release bundle on the gate device; restrictions included; events queued and synced |
 | Peak crowd | Sibling batch release, class-wise pre-staging, "name on list" lane for adults without smartphones |
 | False reassurance | Every record shows who confirmed it and how; "unconfirmed" is shown as such; nothing is green by default |
@@ -61,11 +62,12 @@ Real families are complicated, so the data model reflects that.
 ## 7. Consent people can understand
 - Plain-language notices in **Tamil and English**, with an audio version.
 - **Assisted enrolment** at school for low-literacy guardians, with recorded audio consent.
-- **Per-purpose choices**, default off for anything optional (WhatsApp, voice, photos).
+- **The channel is the guardian's choice:** WhatsApp by default, disclosed as a sub-processor, or SMS and voice calls instead.
+- **Per-purpose choices**, default off for anything optional (voice-note transcription is asked once, in Tamil, the first time a guardian sends one; photos).
 - OTP is used for login, **not** as proof of guardianship; guardianship is verified by the school.
 
 ## 8. State systems
-- **EMIS:** export in state formats; never scrape or write to state systems; official Transfer Certificates are issued only through EMIS.
+- **EMIS:** the EMIS ID is kept as an external identifier. Exports only for templates confirmed with a real school. Never scrape or write to state systems. We make no claim that AcadStart reduces EMIS data entry until we have seen it work ([ADR-0004](adr/0004-drop-unverified-emis-and-fee-page-claims.md)). Official Transfer Certificates are issued only through EMIS.
 - **APAAR:** not integrated. Following the Supreme Court's July 2026 directions on consent and third-party sharing, AcadStart never fetches or shares APAAR data.
 - **Aadhaar:** never requested or stored.
 
@@ -75,7 +77,7 @@ Real families are complicated, so the data model reflects that.
 - PostgreSQL FORCE RLS, a non-owner app role, cross-tenant tests in CI.
 - KMS envelope encryption; per-school keys for sensitive fields.
 - Device-bound sessions; app integrity checks; OTP rate limits and SIM-swap signals.
-- Append-only audit log; 180-day security log retention in India.
+- Append-only audit log; security logs retained in India for 1 year (DPDP Rules 2025, r.6; CERT-In requires at least 180 days).
 - Independent VAPT by a CERT-In-empanelled auditor before real data, then annually.
 
 ## 10. Incidents
@@ -93,4 +95,5 @@ Real families are complicated, so the data model reflects that.
 2. Confirmation of the fiduciary/processor split for AI features.
 3. Handling of pickup-adult data and photos.
 4. Liability allocation, insurance (cyber, E&O) and school contract terms.
-5. Cross-border processing rules once the relevant DPDP provisions take effect.
+5. Cross-border processing rules once the relevant DPDP provisions take effect, in particular for WhatsApp, whose transport is not limited to India ([ADR-0002](adr/0002-parents-on-whatsapp-not-an-app.md)).
+6. Whether guardians' consent to WhatsApp as a channel needs to be separate from consent to the school's other processing.
