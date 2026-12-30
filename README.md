@@ -179,15 +179,14 @@ acadstart/
 ├── docs/                 # strategy, plan, architecture, trust and safety, readiness,
 │   │                     #   red-team review, feasibility check, glossary
 │   └── adr/              # decision records
-├── assets/               # banner and figures
-└── CLAUDE.md             # rules for AI-assisted development
+└── assets/               # banner and figures
 ```
 
 The planned code layout (Flutter staff app, Next.js admin, FastAPI core, notification and AI-gateway services, open standards, evaluation sets, infrastructure) is in [ARCHITECTURE §8](docs/ARCHITECTURE.md#8-planned-repository-layout).
 
 ## Development
 
-There is no code yet, and building starts only when the founders decide. When it does, the rules in [CLAUDE.md](CLAUDE.md) apply from the first commit:
+There is no code yet, and building starts only when the founders decide. When it does, these rules apply from the first commit:
 
 - **Data:** synthetic data only until the security audit and legal review pass.
 - **Isolation:** every table carries the school's ID, enforced by PostgreSQL `FORCE ROW LEVEL SECURITY` with cross-tenant tests in CI.
